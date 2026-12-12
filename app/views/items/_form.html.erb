@@ -1,0 +1,48 @@
+<%= form_with(model: item) do |form| %>
+  <% if item.errors.any? %>
+    <div class="alert alert-danger">
+      <p class="mb-1"><%= item.errors.count %>件の入力エラーがあります。</p>
+      <ul class="mb-0">
+        <% item.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :kind, class: "form-label d-block" %>
+    <% Item::KINDS.each do |value, label| %>
+      <div class="form-check form-check-inline">
+        <%= form.radio_button :kind, value, class: "form-check-input" %>
+        <%= form.label "kind_#{value}", label, class: "form-check-label" %>
+      </div>
+    <% end %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", placeholder: "例：青い折りたたみ傘" %>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <%= form.label :category, class: "form-label" %>
+      <%= form.select :category, Item::CATEGORIES, { include_blank: "選んでください" }, class: "form-select" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :place, class: "form-label" %>
+      <%= form.text_field :place, class: "form-control", placeholder: "例：図書館 2階" %>
+    </div>
+    <div class="col-md-4 mb-3">
+      <%= form.label :occurred_on, class: "form-label" %>
+      <%= form.date_field :occurred_on, class: "form-control" %>
+    </div>
+  </div>
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, rows: 3, class: "form-control", placeholder: "色・ブランド・キーホルダーなど" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :photo, class: "form-label" %>
+    <%= form.file_field :photo, accept: "image/*", class: "form-control" %>
+  </div>
+  <p class="small text-muted">連絡先などの個人情報は書かないでください。拾った物は学生課などの窓口に届けてください。</p>
+  <%= form.submit "登録する", class: "btn btn-primary" %>
+<% end %>

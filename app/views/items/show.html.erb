@@ -1,0 +1,28 @@
+<% content_for :title, "#{@item.title} | 落とし物マッチング" %>
+<div class="row g-4">
+  <div class="col-md-5">
+    <% if @item.photo.attached? %>
+      <%= image_tag @item.photo, class: "img-fluid rounded border", alt: @item.title %>
+    <% else %>
+      <div class="bg-white border rounded text-muted d-flex align-items-center justify-content-center" style="height: 240px;">写真なし</div>
+    <% end %>
+  </div>
+  <div class="col-md-7">
+    <%= item_badges(@item) %>
+    <h1 class="h3 mt-2"><%= @item.title %></h1>
+    <dl class="row">
+      <dt class="col-sm-3">日付</dt><dd class="col-sm-9"><%= l @item.occurred_on, format: :long %></dd>
+      <dt class="col-sm-3">場所</dt><dd class="col-sm-9"><%= @item.place %></dd>
+      <dt class="col-sm-3">特徴</dt><dd class="col-sm-9"><%= simple_format(@item.description.presence || "（なし）") %></dd>
+    </dl>
+    <div class="d-flex flex-wrap gap-2" id="item-actions">
+      <%= button_to "解決済みにする", resolve_item_path(@item), method: :patch, class: "btn btn-dark" unless @item.resolved? %>
+      <%= link_to "編集", edit_item_path(@item), class: "btn btn-outline-primary" %>
+      <%= button_to "削除", @item, method: :delete, class: "btn btn-outline-danger", form: { data: { turbo_confirm: "削除しますか？" } } %>
+    </div>
+  </div>
+</div>
+
+<%= render "matches", item: @item, matches: @matches %>
+
+<%= link_to "一覧に戻る", items_path, class: "btn btn-link mt-3" %>
