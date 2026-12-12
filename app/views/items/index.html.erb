@@ -1,0 +1,31 @@
+<% content_for :title, "一覧・検索 | 落とし物マッチング" %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">落とし物の一覧</h1>
+  <div>
+    <%= link_to "「探しています」を登録", new_item_path(kind: "lost"), class: "btn btn-warning" %>
+    <%= link_to "「拾いました」を登録", new_item_path(kind: "found"), class: "btn btn-success" %>
+  </div>
+</div>
+
+<%= form_with url: items_path, method: :get, class: "row g-2 mb-4" do |f| %>
+  <div class="col-md-4"><%= f.search_field :q, value: params[:q], placeholder: "キーワード（品名・特徴・場所）", class: "form-control" %></div>
+  <div class="col-md-2"><%= f.select :kind, Item::KINDS.invert, { include_blank: "区分：すべて", selected: params[:kind] }, class: "form-select" %></div>
+  <div class="col-md-3"><%= f.select :category, Item::CATEGORIES, { include_blank: "種類：すべて", selected: params[:category] }, class: "form-select" %></div>
+  <div class="col-md-2 d-flex align-items-center">
+    <div class="form-check">
+      <%= f.check_box :show_resolved, { checked: params[:show_resolved] == "1", class: "form-check-input" }, "1", "0" %>
+      <%= f.label :show_resolved, "解決済みも表示", class: "form-check-label" %>
+    </div>
+  </div>
+  <div class="col-md-1"><%= f.submit "検索", class: "btn btn-primary w-100", name: nil %></div>
+<% end %>
+
+<% if @items.any? %>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+    <% @items.each do |item| %>
+      <div class="col"><%= render item %></div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">該当する投稿はありません。</p>
+<% end %>

@@ -1,0 +1,10 @@
+<div id="<%= dom_id item %>" class="card h-100 <%= 'opacity-50' if item.resolved? %>">
+  <% if item.photo.attached? %>
+    <%= image_tag item.photo, class: "card-img-top", style: "height: 180px; object-fit: cover;", alt: item.title %>
+  <% end %>
+  <div class="card-body">
+    <%= item_badges(item) %>
+    <h5 class="card-title mt-2"><%= link_to item.title, item, class: "stretched-link text-decoration-none" %></h5>
+    <p class="card-text small text-muted mb-0"><%= l item.occurred_on, format: :long %>・<%= item.place %></p>
+  </div>
+</div>

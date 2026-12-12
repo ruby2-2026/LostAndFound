@@ -1,0 +1,20 @@
+<section class="mt-5" id="matches">
+  <h2 class="h4">マッチング候補：<%= item.lost? ? "拾われた物" : "探している人の投稿" %></h2>
+  <p class="text-muted small">
+    種類が同じで、日付が前後<%= Item::MATCH_DAYS %>日以内の「<%= Item::KINDS[item.opposite_kind] %>」の投稿を、品名・特徴・場所が似ている順に表示しています。
+  </p>
+  <% if item.resolved? %>
+    <p class="text-muted">この投稿は解決済みです。</p>
+  <% elsif matches.any? %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      <% matches.each do |other| %>
+        <div class="col">
+          <%= render other %>
+          <div class="small text-muted mt-1">一致度 <%= item.match_percent(other) %>%</div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-muted">今のところ候補はありません。新しい投稿があるとここに出ます。</p>
+  <% end %>
+</section>

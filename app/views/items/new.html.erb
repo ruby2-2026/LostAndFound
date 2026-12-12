@@ -1,0 +1,4 @@
+<% content_for :title, "新規登録 | 落とし物マッチング" %>
+<h1 class="h3 mb-3">「<%= @item.kind_label %>」の登録</h1>
+<div class="card"><div class="card-body"><%= render "form", item: @item %></div></div>
+<%= link_to "一覧に戻る", items_path, class: "btn btn-link mt-2" %>
