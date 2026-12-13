@@ -27,6 +27,15 @@ class ItemsTest < ApplicationSystemTestCase
     assert_no_text items(:umbrella_lost).title
   end
 
+test "changing a filter searches right away" do
+    visit root_path
+    assert_text items(:umbrella_lost).title
+    select "鍵", from: "category"
+
+    assert_text "自転車の鍵"
+    assert_no_text items(:umbrella_lost).title
+  end
+
   test "marking an item as resolved" do
     visit new_item_path(kind: "lost")
     fill_in "品名", with: "緑の筆箱"
