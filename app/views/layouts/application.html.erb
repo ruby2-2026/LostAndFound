@@ -18,8 +18,13 @@
         <%= link_to "落とし物マッチング", root_path, class: "navbar-brand" %>
         <div class="navbar-nav">
           <%= nav_link "一覧・検索", items_path, active: current_page?(root_path) || current_page?(items_path) %>
-          <%= nav_link "探しています", new_item_path(kind: "lost"), active: current_page?(new_item_path(kind: "lost"), check_parameters: true) %>
-          <%= nav_link "拾いました", new_item_path(kind: "found"), active: current_page?(new_item_path(kind: "found"), check_parameters: true) %>
+        </div>
+        <div class="navbar-nav ms-auto">
+          <% if admin? %>
+            <%= nav_link "管理者ページ", admin_items_path, active: current_page?(admin_items_path) %>
+          <% else %>
+            <%= nav_link "管理者ログイン", admin_login_path, active: current_page?(admin_login_path) %>
+          <% end %>
         </div>
       </div>
     </nav>

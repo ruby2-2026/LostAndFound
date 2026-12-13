@@ -7,13 +7,14 @@
   </div>
 </div>
 
-<%= form_with url: items_path, method: :get, class: "row g-2 mb-4" do |f| %>
-  <div class="col-md-4"><%= f.search_field :q, value: params[:q], placeholder: "キーワード（品名・特徴・場所）", class: "form-control" %></div>
-  <div class="col-md-2"><%= f.select :kind, Item::KINDS.invert, { include_blank: "区分：すべて", selected: params[:kind] }, class: "form-select" %></div>
-  <div class="col-md-3"><%= f.select :category, Item::CATEGORIES, { include_blank: "種類：すべて", selected: params[:category] }, class: "form-select" %></div>
+<%= form_with url: items_path, method: :get, class: "row g-2 mb-4", data: { controller: "auto-submit" } do |f| %>
+  <div class="col-md-3"><%= f.search_field :q, value: params[:q], placeholder: "キーワード（品名・特徴・場所）", class: "form-control" %></div>
+  <div class="col-md-2"><%= f.select :kind, Item::KINDS.invert, { include_blank: "区分：すべて", selected: params[:kind] }, class: "form-select", data: { action: "change->auto-submit#submit" } %></div>
+  <div class="col-md-2"><%= f.select :category, Item::CATEGORIES, { include_blank: "種類：すべて", selected: params[:category] }, class: "form-select", data: { action: "change->auto-submit#submit" } %></div>
+  <div class="col-md-2"><%= f.select :sort, Item::SORTS.invert, { selected: params[:sort] }, class: "form-select", data: { action: "change->auto-submit#submit" }, "aria-label": "並び順" %></div>
   <div class="col-md-2 d-flex align-items-center">
     <div class="form-check">
-      <%= f.check_box :show_resolved, { checked: params[:show_resolved] == "1", class: "form-check-input" }, "1", "0" %>
+      <%= f.check_box :show_resolved, { checked: params[:show_resolved] == "1", class: "form-check-input", data: { action: "change->auto-submit#submit" } }, "1", "0" %>
       <%= f.label :show_resolved, "解決済みも表示", class: "form-check-label" %>
     </div>
   </div>

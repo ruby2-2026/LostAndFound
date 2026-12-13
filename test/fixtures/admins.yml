@@ -1,0 +1,2 @@
+admin:
+  password_digest: <%= BCrypt::Password.create("test-admin-pass", cost: BCrypt::Engine::MIN_COST) %>
