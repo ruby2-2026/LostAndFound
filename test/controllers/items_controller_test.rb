@@ -60,7 +60,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "create with photo" do
     assert_difference("Item.count") do
-      post items_url, params: { item: { kind: "found", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, description: "キャップ付き", storage_place: "学生課", photo: fixture_file_upload("photo.png", "image/png") } }
+      post items_url, params: { item: { kind: "found", storage_place: "学生課", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, description: "キャップ付き", storage_place: "学生課", photo: fixture_file_upload("photo.png", "image/png") } }
     end
     item = Item.order(:created_at).last
     assert item.photo.attached?
@@ -88,6 +88,16 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_no_difference("Item.count") { delete item_url(@item) }
     patch resolve_item_url(@item)
     assert_not @item.reload.resolved?
+  end
+
+  test "list and detail use resized photos" do
+    post items_url, params: { item: { kind: "found", storage_place: "学生課", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, photo: fixture_file_upload("photo.png", "image/png") } }
+    item = Item.order(:created_at).last
+
+    get items_url
+    assert_select "##{ActionView::RecordIdentifier.dom_id(item)} img[src*='/representations/'][loading=lazy]"
+    get item_url(item)
+    assert_select "img[src*='/representations/']"
   end
 
   test "invalid item is not created" do
