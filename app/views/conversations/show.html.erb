@@ -16,7 +16,8 @@
   <%= render partial: "chat_message", collection: @chat_messages, as: :message %>
 </section>
 
-<%= form_with model: @message, url: conversation_messages_path(@conversation) do |form| %>
+<% if @participant %>
+<%= form_with model: @message, url: conversation_messages_path(@conversation), data: { controller: "chat-form" } do |form| %>
   <% if @message.errors.any? %>
     <div class="alert alert-danger">
       <ul class="mb-0">
@@ -29,8 +30,12 @@
 
   <div class="mb-3">
     <%= form.label :body, "メッセージ", class: "form-label" %>
-    <%= form.text_area :body, rows: 4, maxlength: 1000, required: true, class: "form-control" %>
-    <div class="form-text">1,000文字まで</div>
+    <%= form.text_area :body, rows: 3, maxlength: 1000, required: true, class: "form-control",
+                       data: { chat_form_target: "input", action: "keydown->chat-form#keydown" } %>
+    <div class="form-text">Enter で送信、Shift + Enter で改行。1,000文字まで</div>
   </div>
   <%= form.submit "送信", class: "btn btn-primary" %>
+<% end %>
+<% else %>
+  <p class="text-muted" id="admin-read-only">管理者として見ています。この会話に参加していないので、ここからは送信できません。</p>
 <% end %>

@@ -52,6 +52,7 @@ class ConversationsController < ApplicationController
     @item = @conversation.item
     @chat_messages = @conversation.chat_messages
     @message = ChatMessage.new
+    @participant = participant_conversations.exists?(id: @conversation.id)
   end
 
   private
