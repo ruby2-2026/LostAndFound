@@ -1,4 +1,4 @@
-<article id="<%= dom_id message %>" class="p-3 rounded-3 <%= message.sender == 'owner' ? 'bg-primary text-white align-self-end' : 'bg-white border align-self-start' %>" style="max-width: min(42rem, 90%);">
+<article id="<%= dom_id message %>" class="bubble <%= message.sender == 'owner' ? 'bubble-owner align-self-end' : 'bubble-visitor align-self-start' %>" style="max-width: min(42rem, 90%);">
   <div class="small <%= message.sender == 'owner' ? 'text-white-50' : 'text-muted' %>">
     <%= message.sender == "owner" ? "投稿者" : "連絡した人" %>
     ・<%= l message.created_at, format: :short %>
