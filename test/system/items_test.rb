@@ -39,3 +39,17 @@ class ItemsTest < ApplicationSystemTestCase
     assert_no_button "解決済みにする"
   end
 end
+
+class AdminSystemTest < ApplicationSystemTestCase
+  test "admin logs in and sees all items" do
+    visit root_path
+    click_link "管理者ログイン"
+    fill_in "管理者パスワード", with: "test-admin-pass"
+    click_button "ログイン"
+
+    assert_text "管理者としてログインしました"
+    assert_text items(:old_wallet).title
+    click_link items(:umbrella_lost).title
+    assert_link "編集"
+  end
+end

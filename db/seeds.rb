@@ -13,3 +13,14 @@ today = Date.current
   Item.find_or_initialize_by(kind: attrs[:kind], title: attrs[:title]).update!(attrs)
 end
 puts "Items: #{Item.count}"
+
+# 管理者（まだいないときだけ作る）。公開リポジトリなので、パスワードはコードに書かず環境変数で渡す。
+#   例：read -rs ADMIN_INITIAL_PASSWORD && ADMIN_INITIAL_PASSWORD=$ADMIN_INITIAL_PASSWORD bin/rails db:seed
+if Admin.none?
+  if ENV["ADMIN_INITIAL_PASSWORD"].present?
+    Admin.create!(password: ENV["ADMIN_INITIAL_PASSWORD"])
+    puts "管理者を作成しました"
+  else
+    puts "管理者はまだありません（ADMIN_INITIAL_PASSWORD を指定して bin/rails db:seed を実行してください）"
+  end
+end

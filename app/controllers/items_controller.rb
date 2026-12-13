@@ -60,8 +60,9 @@ class ItemsController < ApplicationController
       Array(cookies.signed[OWNED_COOKIE])
     end
 
+    # 管理者は、だれの投稿でも編集・削除・解決できる
     def owner?(item)
-      owned_ids.include?(item.id)
+      admin? || owned_ids.include?(item.id)
     end
 
     def remember_owner(item)

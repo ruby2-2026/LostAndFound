@@ -21,6 +21,13 @@
           <a class="nav-link" href="/items/new?kind=lost">探しています</a>
           <a class="nav-link" href="/items/new?kind=found">拾いました</a>
         </div>
+        <div class="navbar-nav ms-auto">
+          <% if admin? %>
+            <%= link_to "管理者ページ", admin_items_path, class: "nav-link" %>
+          <% else %>
+            <%= link_to "管理者ログイン", admin_login_path, class: "nav-link" %>
+          <% end %>
+        </div>
       </div>
     </nav>
 
