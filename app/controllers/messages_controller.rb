@@ -12,6 +12,7 @@ class MessagesController < ApplicationController
     else
       @item = @conversation.item
       @chat_messages = @conversation.chat_messages.reject(&:new_record?)
+      @participant = true
       render "conversations/show", status: :unprocessable_entity
     end
   end
@@ -19,7 +20,8 @@ class MessagesController < ApplicationController
   private
 
     def set_conversation
-      @conversation = accessible_conversations.includes(:item).find(params.expect(:conversation_id))
+      # 送信できるのは会話に参加している人だけ。管理者は見るだけ
+      @conversation = participant_conversations.includes(:item).find(params.expect(:conversation_id))
     end
 
     def message_params

@@ -52,7 +52,13 @@ class ApplicationController < ActionController::Base
       }
     end
 
-    def accessible_conversations
+    # 会話に参加している（投稿した人・連絡した人）ブラウザーの会話
+    def participant_conversations
       Conversation.where(item_id: owned_item_ids).or(Conversation.where(id: guest_conversation_ids))
+    end
+
+    # 見られる会話。管理者は荒らしなどを確かめられるよう、すべての会話を見られる
+    def accessible_conversations
+      admin? ? Conversation.all : participant_conversations
     end
 end

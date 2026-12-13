@@ -6,7 +6,7 @@
   ログイン不要の匿名チャットです。投稿者と連絡する人だけが会話を開けます。メッセージはリアルタイムで表示されます。アクセス情報はこのブラウザーのCookieに保存され、Cookieを消去すると会話を再び開けなくなります。住所や電話番号などの個人情報は書かないでください。
 </div>
 
-<%= form_with model: @message, url: item_conversations_path(@item) do |form| %>
+<%= form_with model: @message, url: item_conversations_path(@item), data: { controller: "chat-form" } do |form| %>
   <% if @message.errors.any? %>
     <div class="alert alert-danger">
       <ul class="mb-0">
@@ -19,8 +19,9 @@
 
   <div class="mb-3">
     <%= form.label :body, "最初のメッセージ", class: "form-label" %>
-    <%= form.text_area :body, rows: 5, maxlength: 1000, required: true, class: "form-control", placeholder: "投稿について確認したいことを書いてください。" %>
-    <div class="form-text">1,000文字まで</div>
+    <%= form.text_area :body, rows: 5, maxlength: 1000, required: true, class: "form-control", placeholder: "投稿について確認したいことを書いてください。",
+                       data: { chat_form_target: "input", action: "keydown->chat-form#keydown" } %>
+    <div class="form-text">Enter で送信、Shift + Enter で改行。1,000文字まで</div>
   </div>
   <%= form.submit "チャットを開始", class: "btn btn-primary" %>
   <%= link_to "戻る", @item, class: "btn btn-link" %>
