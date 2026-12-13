@@ -8,6 +8,7 @@ ja:
         title: 品名
         category: 種類
         place: 場所
+        storage_place: 現在の保管場所
         occurred_on: 日付（なくした日・拾った日）
         description: 特徴
         photo: 写真

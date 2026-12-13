@@ -14,5 +14,14 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  # 管理者
+  scope "/admin", as: "admin" do
+    get "login", to: "admin_sessions#new", as: :login
+    post "login", to: "admin_sessions#create"
+    delete "logout", to: "admin_sessions#destroy", as: :logout
+    get "items", to: "admin_items#index", as: :items
+    resource :password, only: %i[ edit update ], controller: "admin_passwords"
+  end
+
   root "items#index"
 end

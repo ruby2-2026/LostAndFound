@@ -1,0 +1,26 @@
+<% content_for :title, "管理者パスワードの変更" %>
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h4 mb-3">管理者パスワードの変更</h1>
+        <%= form_with scope: :admin, url: admin_password_path, method: :patch do |form| %>
+          <div class="mb-3">
+            <%= label_tag :current_password, "今のパスワード", class: "form-label" %>
+            <%= password_field_tag :current_password, nil, class: "form-control", required: true, autocomplete: "current-password" %>
+          </div>
+          <div class="mb-3">
+            <%= form.label :password, "新しいパスワード（5文字以上）", class: "form-label" %>
+            <%= form.password_field :password, class: "form-control", required: true, autocomplete: "new-password" %>
+          </div>
+          <div class="mb-3">
+            <%= form.label :password_confirmation, "新しいパスワード（確認）", class: "form-label" %>
+            <%= form.password_field :password_confirmation, class: "form-control", required: true, autocomplete: "new-password" %>
+          </div>
+          <%= form.submit "変更する", class: "btn btn-primary" %>
+          <%= link_to "戻る", admin_items_path, class: "btn btn-link" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

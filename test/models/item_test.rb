@@ -47,17 +47,45 @@ class ItemTest < ActiveSupport::TestCase
   end
 
   test "matches are ranked by similarity" do
-    far = Item.create!(kind: "found", title: "黒い長傘", category: "傘", place: "体育館", occurred_on: Date.current - 1)
+    far = Item.create!(kind: "found", storage_place: "学生課", title: "黒い長傘", category: "傘", place: "体育館", occurred_on: Date.current - 1)
     lost = items(:umbrella_lost)
     assert_equal items(:umbrella_found), lost.matches.first
     assert_operator lost.match_percent(items(:umbrella_found)), :>, lost.match_percent(far)
   end
 
+  test "matching ignores width, case, kana and spaces" do
+    lost = Item.create!(kind: "lost", title: "ｉＰｈｏｎｅのけーす", category: "スマホ・電子機器", place: "図書館2階", occurred_on: Date.current)
+    found = Item.create!(kind: "found", storage_place: "学生課", title: "iPhoneのケース", category: "スマホ・電子機器", place: "図書館 2階", occurred_on: Date.current)
+    assert_operator lost.match_percent(found), :>=, 80
+  end
+
+  test "one-letter titles can still match" do
+    lost = Item.create!(kind: "lost", title: "鍵", category: "鍵", place: "駐輪場", occurred_on: Date.current)
+    found = Item.create!(kind: "found", storage_place: "学生課", title: "鍵", category: "鍵", place: "正門", occurred_on: Date.current)
+    assert_operator lost.match_percent(found), :>=, 60
+  end
+
   test "too old items and resolved items are not matched" do
-    old = Item.create!(kind: "found", title: "青い傘", category: "傘", place: "図書館", occurred_on: Date.current - 40)
+    old = Item.create!(kind: "found", storage_place: "学生課", title: "青い傘", category: "傘", place: "図書館", occurred_on: Date.current - 40)
     assert_not_includes items(:umbrella_lost).matches, old
     items(:umbrella_found).update!(resolved: true)
     assert_not_includes items(:umbrella_lost).matches, items(:umbrella_found)
     assert_empty items(:old_wallet).matches
+  end
+
+  test "found items need a storage place" do
+    assert_not valid_item(kind: "found").valid?
+    assert valid_item(kind: "found", storage_place: "学生課").valid?
+    assert valid_item(kind: "lost").valid?
+    assert_not valid_item(kind: "found", storage_place: "あ" * 51).valid?
+  end
+
+  test "sorted by report order" do
+    first = Item.create!(kind: "lost", title: "最初の届け出", category: "傘", place: "図書館", occurred_on: Date.current, created_at: 2.days.ago)
+    last = Item.create!(kind: "lost", title: "最後の届け出", category: "傘", place: "図書館", occurred_on: Date.current - 5, created_at: 1.minute.from_now)
+    both = Item.where(id: [ first.id, last.id ])
+    assert_equal [ last, first ], both.sorted("newest").to_a
+    assert_equal [ first, last ], both.sorted("oldest").to_a
+    assert_equal [ first, last ], both.sorted(nil).to_a
   end
 end
