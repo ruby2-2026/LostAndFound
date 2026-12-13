@@ -1,0 +1,18 @@
+class ChatMessage < ApplicationRecord
+  SENDERS = %w[owner visitor].freeze
+
+  belongs_to :conversation, touch: true
+
+  validates :sender, inclusion: { in: SENDERS }
+  validates :body, presence: true, length: { maximum: 1000 }
+
+  after_create_commit :broadcast_message
+
+  private
+
+    def broadcast_message
+      broadcast_append_to conversation, target: "chat_messages",
+                                    partial: "conversations/chat_message",
+                                    locals: { message: self }
+    end
+end

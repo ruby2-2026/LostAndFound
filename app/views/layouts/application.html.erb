@@ -18,6 +18,7 @@
         <a class="navbar-brand" href="/">落とし物マッチング</a>
         <div class="navbar-nav">
           <a class="nav-link" href="/items">一覧・検索</a>
+          <%= link_to "チャット", conversations_path, class: "nav-link" %>
         </div>
         <div class="navbar-nav ms-auto">
           <% if admin? %>

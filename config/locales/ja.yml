@@ -2,6 +2,8 @@ ja:
   activerecord:
     models:
       item: 落とし物
+      conversation: チャット
+      chat_message: チャットメッセージ
     attributes:
       item:
         kind: 区分
@@ -13,3 +15,5 @@ ja:
         description: 特徴
         photo: 写真
         resolved: 解決済み
+      chat_message:
+        body: メッセージ
