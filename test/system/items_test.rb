@@ -12,7 +12,8 @@ class ItemsTest < ApplicationSystemTestCase
 
     choose "探しています"
     assert_selector "[data-item-form-target='storagePlace'][hidden]", visible: :hidden
-    assert_selector "input[name='item[storage_place]'][value='']", visible: :all
+    # value 属性ではなく、入力欄の今の中身が空になったかを見る
+    assert_field "item[storage_place]", with: "", visible: :all
   end
 
   test "registering a found item shows the matching lost item" do
