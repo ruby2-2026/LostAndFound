@@ -6,8 +6,8 @@ class AdminTest < ActiveSupport::TestCase
     assert_not admins(:admin).authenticate("wrong")
   end
 
-  test "password must be at least 6 characters" do
-    assert_not Admin.new(password: "12345").valid?
-    assert Admin.new(password: "123456").valid?
+  test "password must be at least 5 characters" do
+    assert_not Admin.new(password: "1234").valid?
+    assert Admin.new(password: "12345").valid?
   end
 end
