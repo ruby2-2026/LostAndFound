@@ -1,4 +1,4 @@
-<%= form_with(model: item) do |form| %>
+<%= form_with(model: item, data: { controller: "item-form" }) do |form| %>
   <% if item.errors.any? %>
     <div class="alert alert-danger">
       <p class="mb-1"><%= item.errors.count %>件の入力エラーがあります。</p>
@@ -12,7 +12,7 @@
     <%= form.label :kind, class: "form-label d-block" %>
     <% Item::KINDS.each do |value, label| %>
       <div class="form-check form-check-inline">
-        <%= form.radio_button :kind, value, class: "form-check-input" %>
+        <%= form.radio_button :kind, value, class: "form-check-input", data: { action: "change->item-form#toggleStoragePlace" } %>
         <%= form.label "kind_#{value}", label, class: "form-check-label" %>
       </div>
     <% end %>
@@ -46,7 +46,7 @@
     <%= form.hidden_field :map_y, value: item.map_y&.to_f, data: { map_pin_target: "y" } %>
     <button type="button" class="btn btn-link btn-sm px-0" data-map-pin-target="clear" data-action="map-pin#clear" hidden>ピンを外す</button>
   </div>
-  <div class="mb-3">
+  <div class="mb-3" data-item-form-target="storagePlace" <%= "hidden" if item.kind != "found" %>>
     <%= form.label :storage_place, class: "form-label" %>
     <%= form.text_field :storage_place, class: "form-control", placeholder: "例：学生課、図書館カウンター" %>
     <div class="form-text">拾った物は必ず入力してください（届けた窓口や、今ある場所）。</div>

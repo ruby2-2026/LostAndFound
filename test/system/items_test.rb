@@ -1,6 +1,21 @@
 require "application_system_test_case"
 
 class ItemsTest < ApplicationSystemTestCase
+  test "storage place is hidden for lost items and cleared when changing back" do
+    visit new_item_path(kind: "lost")
+
+    assert_selector "[data-item-form-target='storagePlace'][hidden]", visible: :hidden
+
+    choose "拾いました"
+    assert_selector "[data-item-form-target='storagePlace']:not([hidden])"
+    fill_in "現在の保管場所", with: "学生課"
+
+    choose "探しています"
+    assert_selector "[data-item-form-target='storagePlace'][hidden]", visible: :hidden
+    # value 属性ではなく、入力欄の今の中身が空になったかを見る
+    assert_field "item[storage_place]", with: "", visible: :all
+  end
+
   test "registering a found item shows the matching lost item" do
     visit root_path
     click_link "「拾いました」を登録"

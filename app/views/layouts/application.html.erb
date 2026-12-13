@@ -18,6 +18,7 @@
         <%= link_to "落とし物マッチング", root_path, class: "navbar-brand" %>
         <div class="navbar-nav">
           <%= nav_link "一覧・検索", items_path, active: current_page?(root_path) || current_page?(items_path) %>
+          <%= nav_link "チャット", conversations_path, active: %w[conversations messages].include?(controller_name) %>
         </div>
         <div class="navbar-nav ms-auto">
           <% if admin? %>

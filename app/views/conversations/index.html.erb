@@ -1,0 +1,20 @@
+<% content_for :title, "チャット一覧 | 落とし物マッチング" %>
+<h1 class="h3 mb-3">チャット一覧</h1>
+<p class="text-muted">投稿したとき、またはチャットを始めたときと同じブラウザーで会話を確認できます。</p>
+
+<% if @conversations.any? %>
+  <div class="list-group">
+    <% @conversations.each do |conversation| %>
+      <% last_message = conversation.chat_messages.last %>
+      <%= link_to conversation_path(conversation), class: "list-group-item list-group-item-action" do %>
+        <div class="d-flex justify-content-between gap-3">
+          <strong><%= conversation.item.title %></strong>
+          <% if last_message %><small class="text-muted"><%= l last_message.created_at, format: :short %></small><% end %>
+        </div>
+        <div class="small text-muted mt-1"><%= last_message ? truncate(last_message.body, length: 100) : "まだメッセージはありません。" %></div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">チャットはまだありません。落とし物の詳細ページから投稿者に連絡できます。</p>
+<% end %>

@@ -6,6 +6,7 @@ class Item < ApplicationRecord
   CAMPUS_MAP_IMAGE = "campus_map.svg"
 
   has_one_attached :photo
+  has_many :conversations, dependent: :destroy
 
   validates :kind, inclusion: { in: KINDS.keys }
   validates :title, presence: true, length: { maximum: 50 }
