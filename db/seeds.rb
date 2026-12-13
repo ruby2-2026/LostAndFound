@@ -10,7 +10,7 @@ today = Date.current
   { kind: "lost",  title: "自転車の鍵", category: "鍵", place: "駐輪場", occurred_on: today - 5, description: "赤いキーホルダー" },
   { kind: "lost",  title: "白いワイヤレスイヤホン", category: "スマホ・電子機器", place: "第1体育館", occurred_on: today - 2, description: "ケースごと" },
 
-  # ---- ちょっとおもしろいサンプル（20件）。「探しています」と「拾いました」のペアはマッチングのデモに使えます ----
+  # ---- ちょっとおもしろいサンプル（21件。「車」はチームのメンバー作）。「探しています」と「拾いました」のペアはマッチングのデモに使えます ----
   { kind: "found", title: "巨大なしまねっこのぬいぐるみ", category: "その他", place: "図書館 3階 閲覧席", storage_place: "図書館カウンター", occurred_on: today - 1, description: "高さ50cmくらい。座席をひとつ占領して静かに勉強していました" },
   { kind: "lost",  title: "しまねっこのぬいぐるみ（大）", category: "その他", place: "図書館", occurred_on: today - 2, description: "テスト勉強のお供です。名前はタマ。帽子が少し傾いています" },
   { kind: "found", title: "はんだごて（まだほんのり温かい）", category: "その他", place: "電気情報棟 実験室", storage_place: "電気情報棟 事務室", occurred_on: today, description: "電源は抜いておきました。こて台ごと置いてありました" },
@@ -30,6 +30,7 @@ today = Date.current
   { kind: "found", title: "ロボコン用のタイヤ 1個", category: "その他", place: "グラウンドの隅", storage_place: "ものづくり工房", occurred_on: today - 4, description: "直径10cm。ものすごくグリップします" },
   { kind: "lost",  title: "線引きだらけの数学の教科書", category: "教科書・ノート", place: "第1講義室", occurred_on: today - 2, description: "大事な所に全部線を引いたら、全ページ黄色になりました" },
   { kind: "lost",  title: "白衣（ポケットにチョーク）", category: "衣類・帽子", place: "化学実験室", occurred_on: today - 3, description: "ポケットにチョーク2本と「明日は小テスト」のメモ" },
+  { kind: "lost",  title: "車", category: "その他", place: "高専の坂道", occurred_on: today, description: "高専の坂道に違法駐車していたら撤去されていました" },
   { kind: "lost",  title: "USBメモリ（卒研データ全部入り）", category: "スマホ・電子機器", place: "情報処理センター", occurred_on: today - 1, description: "バックアップはありません。最優先でお願いします" }
 ].each do |attrs|
   Item.find_or_initialize_by(kind: attrs[:kind], title: attrs[:title]).update!(attrs)
