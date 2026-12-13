@@ -1,0 +1,6 @@
+{
+  "name": "LostAndFound",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends libvips && bundle install && bin/rails db:prepare",
+  "forwardPorts": [3000]
+}
