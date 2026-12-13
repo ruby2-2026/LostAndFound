@@ -17,7 +17,7 @@
     </thead>
     <tbody>
       <% @items.each do |item| %>
-        <tr id="<%= dom_id(item) %>">
+        <tr id="<%= dom_id(item) %>" class="<%= "text-muted" if item.resolved? %>">
           <td class="text-nowrap"><%= l item.created_at, format: :short %></td>
           <td><%= item.kind_label %></td>
           <td><%= link_to item.title, item %></td>
@@ -25,8 +25,15 @@
           <td><%= item.place %></td>
           <td><%= item.storage_place.presence || "―" %></td>
           <td class="text-nowrap"><%= l item.occurred_on %></td>
-          <td><%= item.resolved? ? "解決済み" : "未解決" %></td>
+          <td>
+            <% if item.resolved? %>
+              <span class="badge text-bg-secondary">解決済み</span>
+            <% else %>
+              <span class="badge text-bg-warning">未解決</span>
+            <% end %>
+          </td>
           <td class="text-nowrap">
+            <%= button_to "解決", resolve_item_path(item, from: "admin"), method: :patch, class: "btn btn-success btn-sm", form: { class: "d-inline", data: { turbo_confirm: "「#{item.title}」を解決済みにしますか？" } } unless item.resolved? %>
             <%= link_to "編集", edit_item_path(item), class: "btn btn-outline-primary btn-sm" %>
             <%= button_to "削除", item, method: :delete, class: "btn btn-outline-danger btn-sm", form: { class: "d-inline", data: { turbo_confirm: "「#{item.title}」を削除しますか？" } } %>
           </td>
