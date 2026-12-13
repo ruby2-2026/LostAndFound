@@ -13,6 +13,9 @@
     <dl class="row">
       <dt class="col-sm-3">日付</dt><dd class="col-sm-9"><%= l @item.occurred_on, format: :long %></dd>
       <dt class="col-sm-3">場所</dt><dd class="col-sm-9"><%= @item.place %></dd>
+      <% if @item.storage_place.present? %>
+        <dt class="col-sm-3">保管場所</dt><dd class="col-sm-9"><%= @item.storage_place %></dd>
+      <% end %>
       <dt class="col-sm-3">特徴</dt><dd class="col-sm-9"><%= simple_format(@item.description.presence || "（なし）") %></dd>
     </dl>
     <% if owner?(@item) %>

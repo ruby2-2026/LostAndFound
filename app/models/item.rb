@@ -9,11 +9,24 @@ class Item < ApplicationRecord
   validates :title, presence: true, length: { maximum: 50 }
   validates :category, inclusion: { in: CATEGORIES }
   validates :place, presence: true, length: { maximum: 50 }
+  validates :storage_place, length: { maximum: 50 }
+  validates :storage_place, presence: true, if: -> { kind == "found" }
   validates :occurred_on, presence: true
   validates :description, length: { maximum: 500 }
   validate :photo_must_be_image
 
   scope :unresolved, -> { where(resolved: false) }
+
+  # 一覧の並び順（届け出順 = 登録した順）
+  SORTS = { "date" => "日付の新しい順", "newest" => "届け出の新しい順", "oldest" => "届け出の古い順" }.freeze
+
+  def self.sorted(key)
+    case key
+    when "newest" then order(created_at: :desc, id: :desc)
+    when "oldest" then order(created_at: :asc, id: :asc)
+    else order(occurred_on: :desc, created_at: :desc)
+    end
+  end
 
   def self.search(params)
     items = all
@@ -22,7 +35,7 @@ class Item < ApplicationRecord
     items = items.where(category: params[:category]) if CATEGORIES.include?(params[:category])
     if params[:q].present?
       q = "%#{sanitize_sql_like(params[:q])}%"
-      items = items.where("title LIKE :q OR description LIKE :q OR place LIKE :q", q: q)
+      items = items.where("title LIKE :q OR description LIKE :q OR place LIKE :q OR storage_place LIKE :q", q: q)
     end
     items
   end

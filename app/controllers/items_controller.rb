@@ -8,7 +8,7 @@ class ItemsController < ApplicationController
   helper_method :owner?
 
   def index
-    @items = Item.search(params).with_attached_photo.order(occurred_on: :desc, created_at: :desc)
+    @items = Item.search(params).with_attached_photo.sorted(params[:sort])
   end
 
   def show
@@ -60,8 +60,9 @@ class ItemsController < ApplicationController
       Array(cookies.signed[OWNED_COOKIE])
     end
 
+    # 管理者は、だれの投稿でも編集・削除・解決できる
     def owner?(item)
-      owned_ids.include?(item.id)
+      admin? || owned_ids.include?(item.id)
     end
 
     def remember_owner(item)
@@ -78,6 +79,6 @@ class ItemsController < ApplicationController
     end
 
     def item_params
-      params.expect(item: [ :kind, :title, :category, :place, :occurred_on, :description, :photo ])
+      params.expect(item: [ :kind, :title, :category, :place, :storage_place, :occurred_on, :description, :photo ])
     end
 end

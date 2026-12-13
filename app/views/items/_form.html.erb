@@ -36,6 +36,11 @@
     </div>
   </div>
   <div class="mb-3">
+    <%= form.label :storage_place, class: "form-label" %>
+    <%= form.text_field :storage_place, class: "form-control", placeholder: "例：学生課、図書館カウンター" %>
+    <div class="form-text">拾った物は必ず入力してください（届けた窓口や、今ある場所）。</div>
+  </div>
+  <div class="mb-3">
     <%= form.label :description, class: "form-label" %>
     <%= form.text_area :description, rows: 3, class: "form-control", placeholder: "色・ブランド・キーホルダーなど" %>
   </div>

@@ -7,6 +7,7 @@ class ItemsTest < ApplicationSystemTestCase
     fill_in "品名", with: "青い折りたたみ傘"
     select "傘", from: "種類"
     fill_in "場所", with: "図書館 2階"
+    fill_in "現在の保管場所", with: "学生課"
     fill_in "特徴", with: "持ち手に白いテープ"
     attach_file "写真", Rails.root.join("test/fixtures/files/photo.png")
     click_button "登録する"
@@ -26,6 +27,15 @@ class ItemsTest < ApplicationSystemTestCase
     assert_no_text items(:umbrella_lost).title
   end
 
+test "changing a filter searches right away" do
+    visit root_path
+    assert_text items(:umbrella_lost).title
+    select "鍵", from: "category"
+
+    assert_text "自転車の鍵"
+    assert_no_text items(:umbrella_lost).title
+  end
+
   test "marking an item as resolved" do
     visit new_item_path(kind: "lost")
     fill_in "品名", with: "緑の筆箱"
@@ -36,5 +46,19 @@ class ItemsTest < ApplicationSystemTestCase
 
     assert_text "解決済みにしました"
     assert_no_button "解決済みにする"
+  end
+end
+
+class AdminSystemTest < ApplicationSystemTestCase
+  test "admin logs in and sees all items" do
+    visit root_path
+    click_link "管理者ログイン"
+    fill_in "管理者パスワード", with: "test-admin-pass"
+    click_button "ログイン"
+
+    assert_text "管理者としてログインしました"
+    assert_text items(:old_wallet).title
+    click_link items(:umbrella_lost).title
+    assert_link "編集"
   end
 end
