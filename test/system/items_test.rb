@@ -4,14 +4,14 @@ class ItemsTest < ApplicationSystemTestCase
   test "storage place is hidden for lost items and cleared when changing back" do
     visit new_item_path(kind: "lost")
 
-    assert_selector "[data-item-form-target='storagePlace'][hidden]"
+    assert_selector "[data-item-form-target='storagePlace'][hidden]", visible: :hidden
 
     choose "拾いました"
     assert_selector "[data-item-form-target='storagePlace']:not([hidden])"
     fill_in "現在の保管場所", with: "学生課"
 
     choose "探しています"
-    assert_selector "[data-item-form-target='storagePlace'][hidden]"
+    assert_selector "[data-item-form-target='storagePlace'][hidden]", visible: :hidden
     assert_selector "input[name='item[storage_place]'][value='']", visible: :all
   end
 
