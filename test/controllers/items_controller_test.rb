@@ -19,11 +19,37 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h5", text: items(:old_wallet).title, count: 0
   end
 
+  test "list is split into pages of 12" do
+    13.times { |i| Item.create!(kind: "found", storage_place: "学生課", title: "テスト#{i}", category: "その他", place: "教室", occurred_on: Date.current) }
+    total = Item.unresolved.count
+
+    get items_url
+    assert_select ".card", 12
+    assert_select "p", text: /#{total}件/
+    assert_select ".pagination .page-link", text: "2"
+
+    get items_url(page: 2)
+    assert_select ".card", total - 12
+
+    get items_url(page: 99)
+    assert_response :success
+    assert_select ".card", total - 12
+  end
+
   test "search by keyword" do
     get items_url, params: { q: "自転車" }
     assert_response :success
     assert_select "h5", text: "自転車の鍵"
     assert_select "h5", text: @item.title, count: 0
+  end
+
+  test "navigation highlights the current page" do
+    get admin_login_url
+    assert_select ".navbar a.active[aria-current=page]", text: "管理者ログイン"
+    assert_select ".navbar a.active", count: 1
+
+    get root_url
+    assert_select ".navbar a.active", text: "一覧・検索"
   end
 
   test "new presets the kind" do
@@ -34,7 +60,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "create with photo" do
     assert_difference("Item.count") do
-      post items_url, params: { item: { kind: "found", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, description: "キャップ付き", storage_place: "学生課", photo: fixture_file_upload("photo.png", "image/png") } }
+      post items_url, params: { item: { kind: "found", storage_place: "学生課", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, description: "キャップ付き", storage_place: "学生課", photo: fixture_file_upload("photo.png", "image/png") } }
     end
     item = Item.order(:created_at).last
     assert item.photo.attached?
@@ -64,12 +90,30 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_not @item.reload.resolved?
   end
 
+  test "list and detail use resized photos" do
+    post items_url, params: { item: { kind: "found", storage_place: "学生課", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, photo: fixture_file_upload("photo.png", "image/png") } }
+    item = Item.order(:created_at).last
+
+    get items_url
+    assert_select "##{ActionView::RecordIdentifier.dom_id(item)} img[src*='/representations/'][loading=lazy]"
+    get item_url(item)
+    assert_select "img[src*='/representations/']"
+  end
+
   test "invalid item is not created" do
     assert_no_difference("Item.count") do
       post items_url, params: { item: { kind: "lost", title: "", category: "傘", place: "", occurred_on: Date.current } }
     end
     assert_response 422
     assert_select ".alert-danger"
+  end
+
+  test "future date is rejected" do
+    assert_no_difference("Item.count") do
+      post items_url, params: { item: { kind: "lost", title: "赤い水筒", category: "水筒・弁当箱", place: "体育館", occurred_on: Date.current + 3 } }
+    end
+    assert_response 422
+    assert_select ".alert-danger li", text: /未来の日付/
   end
 
   test "show, edit and update" do

@@ -15,16 +15,16 @@
   <body class="bg-light">
     <nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
       <div class="container">
-        <a class="navbar-brand" href="/">落とし物マッチング</a>
+        <%= link_to "落とし物マッチング", root_path, class: "navbar-brand" %>
         <div class="navbar-nav">
-          <a class="nav-link" href="/items">一覧・検索</a>
-          <%= link_to "チャット", conversations_path, class: "nav-link" %>
+          <%= nav_link "一覧・検索", items_path, active: current_page?(root_path) || current_page?(items_path) %>
+          <%= nav_link "チャット", conversations_path, active: %w[conversations messages].include?(controller_name) %>
         </div>
         <div class="navbar-nav ms-auto">
           <% if admin? %>
-            <%= link_to "管理者ページ", admin_items_path, class: "nav-link" %>
+            <%= nav_link "管理者ページ", admin_items_path, active: current_page?(admin_items_path) %>
           <% else %>
-            <%= link_to "管理者ログイン", admin_login_path, class: "nav-link" %>
+            <%= nav_link "管理者ログイン", admin_login_path, active: current_page?(admin_login_path) %>
           <% end %>
         </div>
       </div>

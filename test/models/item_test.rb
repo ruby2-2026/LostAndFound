@@ -15,6 +15,12 @@ class ItemTest < ActiveSupport::TestCase
     assert_not valid_item(occurred_on: nil).valid?
   end
 
+  test "database also refuses an item without required columns" do
+    assert_raises(ActiveRecord::NotNullViolation) do
+      Item.new(kind: "lost", title: nil, category: "傘", place: "図書館", occurred_on: Date.current).save!(validate: false)
+    end
+  end
+
   test "kind and category must be from the lists" do
     assert_not valid_item(kind: "stolen").valid?
     assert_not valid_item(category: "宇宙船").valid?
@@ -37,6 +43,19 @@ class ItemTest < ActiveSupport::TestCase
     assert_equal [ items(:key_found) ], Item.search({ q: "自転車" }).to_a
     assert Item.search({ kind: "found" }).all? { |i| i.kind == "found" }
     assert Item.search({ category: "傘" }).all? { |i| i.category == "傘" }
+  end
+
+  test "search with several words and different kana or width" do
+    assert_equal [ items(:key_found) ], Item.search({ q: "自転車　鍵" }).to_a
+    assert_empty Item.search({ q: "自転車 傘" })
+
+    phone = Item.create!(kind: "found", storage_place: "学生課", title: "スマホケース", category: "スマホ・電子機器", place: "食堂", occurred_on: Date.current)
+    assert_includes Item.search({ q: "すまほ" }), phone
+    assert_includes Item.search({ q: "ｽﾏﾎ" }), phone
+  end
+
+  test "search keeps percent sign as a normal letter" do
+    assert_empty Item.search({ q: "%" })
   end
 
   test "matches finds found items of the same category near the date" do
@@ -63,6 +82,11 @@ class ItemTest < ActiveSupport::TestCase
     lost = Item.create!(kind: "lost", title: "鍵", category: "鍵", place: "駐輪場", occurred_on: Date.current)
     found = Item.create!(kind: "found", storage_place: "学生課", title: "鍵", category: "鍵", place: "正門", occurred_on: Date.current)
     assert_operator lost.match_percent(found), :>=, 60
+  end
+
+  test "date cannot be in the future" do
+    assert_not valid_item(occurred_on: Date.current + 1).valid?
+    assert valid_item(occurred_on: Date.current).valid?
   end
 
   test "too old items and resolved items are not matched" do

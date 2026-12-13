@@ -13,6 +13,7 @@ class Item < ApplicationRecord
   validates :category, inclusion: { in: CATEGORIES }
   validates :place, presence: true, length: { maximum: 50 }
   validates :storage_place, length: { maximum: 50 }
+  validate :occurred_on_cannot_be_in_future
   validates :storage_place, presence: true, if: -> { kind == "found" }
   validates :occurred_on, presence: true
   validates :description, length: { maximum: 500 }
@@ -38,11 +39,26 @@ class Item < ApplicationRecord
     items = items.unresolved unless params[:show_resolved] == "1"
     items = items.where(kind: params[:kind]) if KINDS.key?(params[:kind])
     items = items.where(category: params[:category]) if CATEGORIES.include?(params[:category])
-    if params[:q].present?
-      q = "%#{sanitize_sql_like(params[:q])}%"
-      items = items.where("title LIKE :q OR description LIKE :q OR place LIKE :q OR storage_place LIKE :q", q: q)
+    keywords(params[:q]).each do |word|
+      items = items.where(keyword_condition(word))
     end
     items
+  end
+
+  SEARCH_COLUMNS = %i[title description place storage_place].freeze
+
+  # スペース（全角も）で区切った言葉を、すべて含む投稿を探す（最大5語）
+  def self.keywords(query)
+    query.to_s.unicode_normalize(:nfkc).split(/\s+/).compact_blank.first(5)
+  end
+
+  # 「すまほ」でも「スマホ」でも見つかるよう、ひらがな・カタカナの両方で探す
+  def self.keyword_condition(word)
+    variants = [ word, word.tr("ぁ-ゖ", "ァ-ヶ"), word.tr("ァ-ヶ", "ぁ-ゖ") ].uniq
+    variants.map do |variant|
+      pattern = "%#{sanitize_sql_like(variant)}%"
+      SEARCH_COLUMNS.map { |column| arel_table[column].matches(pattern, "\\") }.reduce(:or)
+    end.reduce(:or)
   end
 
   def kind_label = KINDS[kind]
@@ -80,6 +96,11 @@ class Item < ApplicationRecord
 
     def map_pin_needs_both
       errors.add(:base, "地図のピンの位置が正しくありません。もう一度地図をタップしてください。") if map_x.present? ^ map_y.present?
+    end
+
+    # まだ来ていない日になくしたり拾ったりはできないので、未来の日付ははじく
+    def occurred_on_cannot_be_in_future
+      errors.add(:occurred_on, "に未来の日付は入れられません") if occurred_on.present? && occurred_on > Date.current
     end
 
     def photo_must_be_image

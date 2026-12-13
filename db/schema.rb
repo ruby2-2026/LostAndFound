@@ -62,11 +62,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
   end
 
   create_table "items", force: :cascade do |t|
-    t.string "kind"
-    t.string "title"
-    t.string "category"
-    t.string "place"
-    t.date "occurred_on"
+    t.string "kind", null: false
+    t.string "title", null: false
+    t.string "category", null: false
+    t.string "place", null: false
+    t.date "occurred_on", null: false
     t.text "description"
     t.boolean "resolved", default: false, null: false
     t.datetime "created_at", null: false
@@ -74,6 +74,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
     t.string "storage_place"
     t.decimal "map_x", precision: 5, scale: 2
     t.decimal "map_y", precision: 5, scale: 2
+    t.index ["occurred_on"], name: "index_items_on_occurred_on"
+    t.index ["resolved", "kind", "category"], name: "index_items_on_resolved_and_kind_and_category"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
