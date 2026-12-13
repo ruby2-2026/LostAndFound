@@ -35,6 +35,22 @@
       <%= form.date_field :occurred_on, max: Date.current, class: "form-control" %>
     </div>
   </div>
+  <div class="mb-3" data-controller="map-pin">
+    <span class="form-label d-block">地図で場所をえらぶ（なくてもOK）</span>
+    <div class="form-text mb-2">落とした・拾った場所を地図でタップすると、ピンが立ちます。</div>
+    <div class="campus-map" data-map-pin-target="area" data-action="click->map-pin#place">
+      <%= image_tag Item::CAMPUS_MAP_IMAGE, alt: "松江高専の地図", class: "campus-map-image", draggable: false %>
+      <span class="campus-map-pin" data-map-pin-target="pin" hidden></span>
+    </div>
+    <%= form.hidden_field :map_x, value: item.map_x&.to_f, data: { map_pin_target: "x" } %>
+    <%= form.hidden_field :map_y, value: item.map_y&.to_f, data: { map_pin_target: "y" } %>
+    <button type="button" class="btn btn-link btn-sm px-0" data-map-pin-target="clear" data-action="map-pin#clear" hidden>ピンを外す</button>
+  </div>
+  <div class="mb-3">
+    <%= form.label :storage_place, class: "form-label" %>
+    <%= form.text_field :storage_place, class: "form-control", placeholder: "例：学生課、図書館カウンター" %>
+    <div class="form-text">拾った物は必ず入力してください（届けた窓口や、今ある場所）。</div>
+  </div>
   <div class="mb-3">
     <%= form.label :description, class: "form-label" %>
     <%= form.text_area :description, rows: 3, class: "form-control", placeholder: "色・ブランド・キーホルダーなど" %>
