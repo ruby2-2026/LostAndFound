@@ -7,8 +7,14 @@ class ItemsController < ApplicationController
   before_action :require_owner, only: %i[ edit update destroy resolve ]
   helper_method :owner?
 
+  PER_PAGE = 12
+
   def index
-    @items = Item.search(params).with_attached_photo.sorted(params[:sort])
+    items = Item.search(params)
+    @total = items.count
+    @last_page = [ (@total / PER_PAGE.to_f).ceil, 1 ].max
+    @page = params[:page].to_i.clamp(1, @last_page)
+    @items = items.with_attached_photo.sorted(params[:sort]).limit(PER_PAGE).offset((@page - 1) * PER_PAGE)
   end
 
   def show
