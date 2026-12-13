@@ -12,6 +12,7 @@ class Item < ApplicationRecord
   validates :category, inclusion: { in: CATEGORIES }
   validates :place, presence: true, length: { maximum: 50 }
   validates :storage_place, length: { maximum: 50 }
+  validate :occurred_on_cannot_be_in_future
   validates :storage_place, presence: true, if: -> { kind == "found" }
   validates :occurred_on, presence: true
   validates :description, length: { maximum: 500 }
@@ -79,6 +80,11 @@ class Item < ApplicationRecord
 
     def map_pin_needs_both
       errors.add(:base, "地図のピンの位置が正しくありません。もう一度地図をタップしてください。") if map_x.present? ^ map_y.present?
+    end
+
+    # まだ来ていない日になくしたり拾ったりはできないので、未来の日付ははじく
+    def occurred_on_cannot_be_in_future
+      errors.add(:occurred_on, "に未来の日付は入れられません") if occurred_on.present? && occurred_on > Date.current
     end
 
     def photo_must_be_image
