@@ -26,7 +26,7 @@ today = Date.current
   { kind: "found", title: "弁当箱（中身入り・おにぎり3個）", category: "水筒・弁当箱", place: "食堂 窓ぎわの席", storage_place: "食堂のカウンター", occurred_on: today, description: "お昼前に見つけました。持ち主がお腹を空かせていないか心配です" },
   { kind: "lost",  title: "母の手作り弁当", category: "水筒・弁当箱", place: "食堂", occurred_on: today, description: "梅干しのおにぎり3個。今日の昼ごはん全部です" },
   { kind: "found", title: "寮の部屋の鍵（松江城のキーホルダー）", category: "鍵", place: "寮の前の自動販売機", storage_place: "寮務室", occurred_on: today - 1, description: "お釣りの取り出し口に入っていました" },
-  { kind: "lost",  title: "寮の鍵", category: "鍵", place: "寮のまわり", occurred_on: today - 1, description: "松江城のキーホルダー付き。部屋に入れず友達の部屋にいます" },
+  { kind: "lost",  title: "寮の鍵", category: "鍵", place: "寮の前", occurred_on: today - 1, description: "松江城のキーホルダー付き。部屋に入れず友達の部屋にいます" },
   { kind: "found", title: "ロボコン用のタイヤ 1個", category: "その他", place: "グラウンドの隅", storage_place: "ものづくり工房", occurred_on: today - 4, description: "直径10cm。ものすごくグリップします" },
   { kind: "lost",  title: "線引きだらけの数学の教科書", category: "教科書・ノート", place: "第1講義室", occurred_on: today - 2, description: "大事な所に全部線を引いたら、全ページ黄色になりました" },
   { kind: "lost",  title: "白衣（ポケットにチョーク）", category: "衣類・帽子", place: "化学実験室", occurred_on: today - 3, description: "ポケットにチョーク2本と「明日は小テスト」のメモ" },
