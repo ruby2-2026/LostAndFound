@@ -65,3 +65,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+# 写真を縮小するのに使う（libvips が入っている環境だけで読み込まれる）
+gem "ruby-vips", "~> 2.3", require: false
