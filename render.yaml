@@ -1,0 +1,19 @@
+# Render（https://render.com）の無料プランで公開するための設定（Blueprint）
+# 注意：無料プランはディスクが保存されないので、再起動や更新のたびに
+#       登録データ・写真・管理者が消え、サンプルデータから始まります。
+services:
+  - type: web
+    name: lost-and-found
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /up
+    envVars:
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      # Thruster（Dockerfile の起動コマンド）が Render の既定ポート 10000 で待ち受ける
+      - key: HTTP_PORT
+        value: "10000"
+      # 管理者の初期パスワード。リポジトリには書かず、Render の画面で入力する
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false

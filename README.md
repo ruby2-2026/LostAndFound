@@ -36,3 +36,16 @@ read -rs ADMIN_INITIAL_PASSWORD && ADMIN_INITIAL_PASSWORD=$ADMIN_INITIAL_PASSWOR
 ```
 
 - ログイン後、管理者ページの「パスワード変更」で変えられます。パスワードは bcrypt でハッシュ化して保存します。
+
+## インターネットに公開する（Render 無料プラン）
+
+`render.yaml` を使って [Render](https://render.com) に公開できます。
+
+1. Render に GitHub アカウントでサインアップする
+2. 「New」→「Blueprint」を選び、このリポジトリをつなぐ
+3. `ADMIN_INITIAL_PASSWORD`（管理者の初期パスワード）を画面で入力して「Apply」
+4. 数分でビルドが終わると `https://lost-and-found-xxxx.onrender.com` のような URL で開けます
+
+無料プランの注意：
+- 15分ほど使わないと止まり、次に開くときに1分ほどかかります。
+- 再起動や更新のたびに、登録データ・写真・管理者が消えてサンプルデータに戻ります（発表のデモ用）。
