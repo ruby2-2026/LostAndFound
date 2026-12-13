@@ -47,7 +47,9 @@ class ItemsController < ApplicationController
 
   def resolve
     @item.update!(resolved: true)
-    redirect_to @item, notice: "解決済みにしました。見つかってよかったです！"
+    # 管理者ページから押したときは、管理者ページに戻る
+    back_to = params[:from] == "admin" && admin? ? admin_items_path : @item
+    redirect_to back_to, notice: "「#{@item.title}」を解決済みにしました。"
   end
 
   private

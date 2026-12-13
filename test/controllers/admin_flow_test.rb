@@ -33,6 +33,25 @@ class AdminFlowTest < ActionDispatch::IntegrationTest
     assert_difference("Item.count", -1) { delete item_url(item) }
   end
 
+  test "admin can resolve an item right from the admin page" do
+    item = items(:umbrella_lost)
+    log_in
+    get admin_items_url
+    assert_select "##{ActionView::RecordIdentifier.dom_id(item)} button", text: "解決"
+    patch resolve_item_url(item, from: "admin")
+    assert_redirected_to admin_items_url
+    assert item.reload.resolved?
+    follow_redirect!
+    assert_select "##{ActionView::RecordIdentifier.dom_id(item)} button", text: "解決", count: 0
+  end
+
+  test "people who are not admin are not sent to the admin page" do
+    item = items(:umbrella_lost)
+    patch resolve_item_url(item, from: "admin")
+    assert_redirected_to item_url(item)
+    assert_not item.reload.resolved?
+  end
+
   test "after logout the admin rights are gone" do
     log_in
     delete admin_logout_url
