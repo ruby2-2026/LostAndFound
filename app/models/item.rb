@@ -2,6 +2,8 @@ class Item < ApplicationRecord
   KINDS = { "lost" => "探しています", "found" => "拾いました" }.freeze
   CATEGORIES = %w[財布・カード 鍵 スマホ・電子機器 文房具 衣類・帽子 傘 水筒・弁当箱 教科書・ノート その他].freeze
   PHOTO_TYPES = %w[image/jpeg image/png image/gif image/webp].freeze
+  # ピンを立てる地図の画像（app/assets/images の中）
+  CAMPUS_MAP_IMAGE = "campus_map.svg"
 
   has_one_attached :photo
 
@@ -14,6 +16,8 @@ class Item < ApplicationRecord
   validates :occurred_on, presence: true
   validates :description, length: { maximum: 500 }
   validate :photo_must_be_image
+  validates :map_x, :map_y, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }, allow_nil: true
+  validate :map_pin_needs_both
 
   scope :unresolved, -> { where(resolved: false) }
 
@@ -41,6 +45,7 @@ class Item < ApplicationRecord
   end
 
   def kind_label = KINDS[kind]
+  def pinned? = map_x.present? && map_y.present?
   def lost? = kind == "lost"
 
   MATCH_DAYS = 14
@@ -68,6 +73,10 @@ class Item < ApplicationRecord
   end
 
   private
+
+    def map_pin_needs_both
+      errors.add(:base, "地図のピンの位置が正しくありません。もう一度地図をタップしてください。") if map_x.present? ^ map_y.present?
+    end
 
     def photo_must_be_image
       return unless photo.attached?

@@ -79,6 +79,6 @@ class ItemsController < ApplicationController
     end
 
     def item_params
-      params.expect(item: [ :kind, :title, :category, :place, :storage_place, :occurred_on, :description, :photo ])
+      params.expect(item: [ :kind, :title, :category, :place, :storage_place, :occurred_on, :description, :photo, :map_x, :map_y ])
     end
 end

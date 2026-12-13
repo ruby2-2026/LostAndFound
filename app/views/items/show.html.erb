@@ -16,6 +16,9 @@
       <% if @item.storage_place.present? %>
         <dt class="col-sm-3">保管場所</dt><dd class="col-sm-9"><%= @item.storage_place %></dd>
       <% end %>
+      <% if @item.pinned? %>
+        <dt class="col-sm-3">地図</dt><dd class="col-sm-9"><%= render "map", item: @item %></dd>
+      <% end %>
       <dt class="col-sm-3">特徴</dt><dd class="col-sm-9"><%= simple_format(@item.description.presence || "（なし）") %></dd>
     </dl>
     <% if owner?(@item) %>

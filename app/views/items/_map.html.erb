@@ -1,0 +1,6 @@
+<% if item.pinned? %>
+  <div class="campus-map mt-2 mb-3" id="item-map">
+    <%= image_tag Item::CAMPUS_MAP_IMAGE, alt: "#{item.place}の場所（地図）", class: "campus-map-image" %>
+    <span class="campus-map-pin" style="left: <%= item.map_x.to_f %>%; top: <%= item.map_y.to_f %>%;"></span>
+  </div>
+<% end %>

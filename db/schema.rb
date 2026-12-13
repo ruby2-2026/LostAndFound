@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_014904) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_050000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -56,6 +56,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_014904) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "storage_place"
+    t.decimal "map_x", precision: 5, scale: 2
+    t.decimal "map_y", precision: 5, scale: 2
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
