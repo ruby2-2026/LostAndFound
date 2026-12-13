@@ -55,13 +55,13 @@ class ItemTest < ActiveSupport::TestCase
 
   test "matching ignores width, case, kana and spaces" do
     lost = Item.create!(kind: "lost", title: "ｉＰｈｏｎｅのけーす", category: "スマホ・電子機器", place: "図書館2階", occurred_on: Date.current)
-    found = Item.create!(kind: "found", title: "iPhoneのケース", category: "スマホ・電子機器", place: "図書館 2階", occurred_on: Date.current)
+    found = Item.create!(kind: "found", storage_place: "学生課", title: "iPhoneのケース", category: "スマホ・電子機器", place: "図書館 2階", occurred_on: Date.current)
     assert_operator lost.match_percent(found), :>=, 80
   end
 
   test "one-letter titles can still match" do
     lost = Item.create!(kind: "lost", title: "鍵", category: "鍵", place: "駐輪場", occurred_on: Date.current)
-    found = Item.create!(kind: "found", title: "鍵", category: "鍵", place: "正門", occurred_on: Date.current)
+    found = Item.create!(kind: "found", storage_place: "学生課", title: "鍵", category: "鍵", place: "正門", occurred_on: Date.current)
     assert_operator lost.match_percent(found), :>=, 60
   end
 
