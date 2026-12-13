@@ -34,7 +34,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "create with photo" do
     assert_difference("Item.count") do
-      post items_url, params: { item: { kind: "found", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, description: "キャップ付き", photo: fixture_file_upload("photo.png", "image/png") } }
+      post items_url, params: { item: { kind: "found", title: "シルバーのペン", category: "文房具", place: "教室 3-1", occurred_on: Date.current, description: "キャップ付き", storage_place: "学生課", photo: fixture_file_upload("photo.png", "image/png") } }
     end
     item = Item.order(:created_at).last
     assert item.photo.attached?
@@ -102,5 +102,19 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     patch resolve_item_url(@item)
     assert_redirected_to item_url(@item)
     assert @item.reload.resolved?
+  end
+
+  test "found item needs a storage place" do
+    assert_no_difference("Item.count") do
+      post items_url, params: { item: { kind: "found", title: "黒い傘", category: "傘", place: "体育館", occurred_on: Date.current } }
+    end
+    assert_response 422
+  end
+
+  test "list and detail show the storage place" do
+    get items_url
+    assert_select ".card", text: /保管場所：学生課/
+    get item_url(items(:umbrella_found))
+    assert_select "dd", text: "学生課"
   end
 end

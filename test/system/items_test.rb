@@ -7,6 +7,7 @@ class ItemsTest < ApplicationSystemTestCase
     fill_in "品名", with: "青い折りたたみ傘"
     select "傘", from: "種類"
     fill_in "場所", with: "図書館 2階"
+    fill_in "現在の保管場所", with: "学生課"
     fill_in "特徴", with: "持ち手に白いテープ"
     attach_file "写真", Rails.root.join("test/fixtures/files/photo.png")
     click_button "登録する"

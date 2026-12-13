@@ -9,6 +9,7 @@ umbrella_lost:
 
 umbrella_found:
   kind: found
+  storage_place: 学生課
   title: 青い傘
   category: 傘
   place: 図書館
@@ -18,6 +19,7 @@ umbrella_found:
 
 key_found:
   kind: found
+  storage_place: 学生課
   title: 自転車の鍵
   category: 鍵
   place: 駐輪場

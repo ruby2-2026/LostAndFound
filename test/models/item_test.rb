@@ -47,17 +47,24 @@ class ItemTest < ActiveSupport::TestCase
   end
 
   test "matches are ranked by similarity" do
-    far = Item.create!(kind: "found", title: "黒い長傘", category: "傘", place: "体育館", occurred_on: Date.current - 1)
+    far = Item.create!(kind: "found", storage_place: "学生課", title: "黒い長傘", category: "傘", place: "体育館", occurred_on: Date.current - 1)
     lost = items(:umbrella_lost)
     assert_equal items(:umbrella_found), lost.matches.first
     assert_operator lost.match_percent(items(:umbrella_found)), :>, lost.match_percent(far)
   end
 
   test "too old items and resolved items are not matched" do
-    old = Item.create!(kind: "found", title: "青い傘", category: "傘", place: "図書館", occurred_on: Date.current - 40)
+    old = Item.create!(kind: "found", storage_place: "学生課", title: "青い傘", category: "傘", place: "図書館", occurred_on: Date.current - 40)
     assert_not_includes items(:umbrella_lost).matches, old
     items(:umbrella_found).update!(resolved: true)
     assert_not_includes items(:umbrella_lost).matches, items(:umbrella_found)
     assert_empty items(:old_wallet).matches
+  end
+
+  test "found items need a storage place" do
+    assert_not valid_item(kind: "found").valid?
+    assert valid_item(kind: "found", storage_place: "学生課").valid?
+    assert valid_item(kind: "lost").valid?
+    assert_not valid_item(kind: "found", storage_place: "あ" * 51).valid?
   end
 end
