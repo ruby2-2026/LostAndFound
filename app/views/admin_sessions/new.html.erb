@@ -1,0 +1,17 @@
+<% content_for :title, "管理者ログイン" %>
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h4 mb-3">管理者ログイン</h1>
+        <%= form_with url: admin_login_path do |form| %>
+          <div class="mb-3">
+            <%= form.label :password, "管理者パスワード", class: "form-label" %>
+            <%= form.password_field :password, class: "form-control", required: true, autocomplete: "current-password" %>
+          </div>
+          <%= form.submit "ログイン", class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

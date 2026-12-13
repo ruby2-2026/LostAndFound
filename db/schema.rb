@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_070000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_050000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -39,6 +39,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_070000) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "admins", force: :cascade do |t|
+    t.string "password_digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "items", force: :cascade do |t|
     t.string "kind", null: false
     t.string "title", null: false
@@ -49,6 +55,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_070000) do
     t.boolean "resolved", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "storage_place"
+    t.decimal "map_x", precision: 5, scale: 2
+    t.decimal "map_y", precision: 5, scale: 2
     t.index ["occurred_on"], name: "index_items_on_occurred_on"
     t.index ["resolved", "kind", "category"], name: "index_items_on_resolved_and_kind_and_category"
   end
