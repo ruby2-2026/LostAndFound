@@ -67,4 +67,13 @@ class ItemTest < ActiveSupport::TestCase
     assert valid_item(kind: "lost").valid?
     assert_not valid_item(kind: "found", storage_place: "あ" * 51).valid?
   end
+
+  test "sorted by report order" do
+    first = Item.create!(kind: "lost", title: "最初の届け出", category: "傘", place: "図書館", occurred_on: Date.current, created_at: 2.days.ago)
+    last = Item.create!(kind: "lost", title: "最後の届け出", category: "傘", place: "図書館", occurred_on: Date.current - 5, created_at: 1.minute.from_now)
+    both = Item.where(id: [ first.id, last.id ])
+    assert_equal [ last, first ], both.sorted("newest").to_a
+    assert_equal [ first, last ], both.sorted("oldest").to_a
+    assert_equal [ first, last ], both.sorted(nil).to_a
+  end
 end

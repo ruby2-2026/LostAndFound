@@ -117,4 +117,10 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     get item_url(items(:umbrella_found))
     assert_select "dd", text: "学生課"
   end
+
+  test "list can be sorted by report order" do
+    get items_url(sort: "oldest")
+    assert_response :success
+    assert_select "select[name=sort] option[selected][value=oldest]"
+  end
 end

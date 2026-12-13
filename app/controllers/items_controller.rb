@@ -8,7 +8,7 @@ class ItemsController < ApplicationController
   helper_method :owner?
 
   def index
-    @items = Item.search(params).with_attached_photo.order(occurred_on: :desc, created_at: :desc)
+    @items = Item.search(params).with_attached_photo.sorted(params[:sort])
   end
 
   def show

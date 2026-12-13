@@ -17,6 +17,17 @@ class Item < ApplicationRecord
 
   scope :unresolved, -> { where(resolved: false) }
 
+  # 一覧の並び順（届け出順 = 登録した順）
+  SORTS = { "date" => "日付の新しい順", "newest" => "届け出の新しい順", "oldest" => "届け出の古い順" }.freeze
+
+  def self.sorted(key)
+    case key
+    when "newest" then order(created_at: :desc, id: :desc)
+    when "oldest" then order(created_at: :asc, id: :asc)
+    else order(occurred_on: :desc, created_at: :desc)
+    end
+  end
+
   def self.search(params)
     items = all
     items = items.unresolved unless params[:show_resolved] == "1"

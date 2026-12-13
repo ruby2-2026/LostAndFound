@@ -9,5 +9,6 @@
     <% if item.storage_place.present? %>
       <p class="card-text small mb-0">保管場所：<%= item.storage_place %></p>
     <% end %>
+    <p class="card-text small text-muted mb-0">届け出：<%= l item.created_at, format: :short %></p>
   </div>
 </div>
