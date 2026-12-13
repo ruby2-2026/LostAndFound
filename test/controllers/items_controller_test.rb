@@ -15,8 +15,8 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "root shows the list" do
     get root_url
     assert_response :success
-    assert_select "h5", text: @item.title
-    assert_select "h5", text: items(:old_wallet).title, count: 0
+    assert_select ".tag-title", text: @item.title
+    assert_select ".tag-title", text: items(:old_wallet).title, count: 0
   end
 
   test "list is split into pages of 12" do
@@ -24,23 +24,23 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     total = Item.unresolved.count
 
     get items_url
-    assert_select ".card", 12
+    assert_select ".tag-card", 12
     assert_select "p", text: /#{total}件/
     assert_select ".pagination .page-link", text: "2"
 
     get items_url(page: 2)
-    assert_select ".card", total - 12
+    assert_select ".tag-card", total - 12
 
     get items_url(page: 99)
     assert_response :success
-    assert_select ".card", total - 12
+    assert_select ".tag-card", total - 12
   end
 
   test "search by keyword" do
     get items_url, params: { q: "自転車" }
     assert_response :success
-    assert_select "h5", text: "自転車の鍵"
-    assert_select "h5", text: @item.title, count: 0
+    assert_select ".tag-title", text: "自転車の鍵"
+    assert_select ".tag-title", text: @item.title, count: 0
   end
 
   test "navigation highlights the current page" do
@@ -137,8 +137,8 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "show lists match candidates" do
     get item_url(@item)
-    assert_select "#matches h5", text: items(:umbrella_found).title
-    assert_select "#matches h5", text: items(:key_found).title, count: 0
+    assert_select "#matches .tag-title", text: items(:umbrella_found).title
+    assert_select "#matches .tag-title", text: items(:key_found).title, count: 0
   end
 
   test "resolve marks the item as resolved" do
@@ -157,7 +157,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "list and detail show the storage place" do
     get items_url
-    assert_select ".card", text: /保管場所：学生課/
+    assert_select ".tag-card", text: /保管場所：学生課/
     get item_url(items(:umbrella_found))
     assert_select "dd", text: "学生課"
   end

@@ -3,15 +3,18 @@
   <div class="col-md-5">
     <% if @item.photo.attached? %>
       <%= link_to url_for(@item.photo), target: "_blank", rel: "noopener" do %>
-        <%= image_tag photo_for(@item, :large), class: "img-fluid rounded border", alt: @item.title %>
+        <%= image_tag photo_for(@item, :large), class: "img-fluid detail-photo", alt: @item.title %>
       <% end %>
     <% else %>
-      <div class="bg-white border rounded text-muted d-flex align-items-center justify-content-center" style="height: 240px;">写真なし</div>
+      <div class="no-photo">写真なし</div>
     <% end %>
   </div>
   <div class="col-md-7">
+    <div class="tag-card tag-<%= @item.kind %> detail-tag<%= " is-resolved" if @item.resolved? %>">
+    <span class="tag-eyelet" aria-hidden="true"></span>
+    <% if @item.resolved? %><span class="stamp" aria-hidden="true">解決</span><% end %>
     <%= item_badges(@item) %>
-    <h1 class="h3 mt-2"><%= @item.title %></h1>
+    <h1 class="page-title mt-2"><%= @item.title %></h1>
     <dl class="row">
       <dt class="col-sm-3">日付</dt><dd class="col-sm-9"><%= l @item.occurred_on, format: :long %></dd>
       <dt class="col-sm-3">場所</dt><dd class="col-sm-9"><%= @item.place %></dd>
@@ -42,6 +45,7 @@
         <%= link_to "投稿者にチャットで連絡", new_item_conversation_path(@item), class: "btn btn-primary" %>
       <% end %>
     <% end %>
+    </div>
   </div>
 </div>
 
