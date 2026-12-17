@@ -1,0 +1,8 @@
+<%# 投稿者以外に出す、チャットへの入り口。前に始めた会話があれば、新しく作らずにその会話を開く %>
+<% if (conversation = my_conversation_for(item)) %>
+  <%= link_to "チャットの続きを開く", conversation_path(conversation), class: "btn btn-primary", id: "continue-chat-link" %>
+<% elsif item.resolved? %>
+  <p class="text-muted">解決済みの投稿には新しいチャットを開始できません。</p>
+<% else %>
+  <%= link_to "投稿者にチャットで連絡", new_item_conversation_path(item), class: "btn btn-primary" %>
+<% end %>
