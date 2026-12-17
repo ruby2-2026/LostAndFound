@@ -12,7 +12,9 @@ export default class extends Controller {
     this.observer?.disconnect()
   }
 
+  // 入力欄があれば入力欄まで（そのすぐ上に最新のメッセージが見える）、なければ最新のメッセージまで
   scrollToLatest(behavior = "auto") {
-    this.element.lastElementChild?.scrollIntoView({ block: "nearest", behavior })
+    const target = document.getElementById("chat_form") || this.element.lastElementChild
+    target?.scrollIntoView({ block: "end", behavior })
   }
 }

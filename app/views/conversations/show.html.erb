@@ -19,7 +19,7 @@
 </section>
 
 <% if @participant %>
-<%= form_with model: @message, url: conversation_messages_path(@conversation), data: { controller: "chat-form", action: "turbo:submit-end->chat-form#submitEnd" } do |form| %>
+<%= form_with model: @message, url: conversation_messages_path(@conversation), id: "chat_form", data: { controller: "chat-form", action: "turbo:submit-end->chat-form#submitEnd" } do |form| %>
   <% if @message.errors.any? %>
     <div class="alert alert-danger">
       <ul class="mb-0">

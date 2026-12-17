@@ -6,7 +6,7 @@
   <% if item.resolved? %>
     <p class="text-muted">この投稿は解決済みです。</p>
   <% elsif matches.any? %>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 align-items-start">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 card-grid">
       <% matches.each do |other| %>
         <div class="col">
           <%= render other %>

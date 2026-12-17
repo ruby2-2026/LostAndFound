@@ -6,7 +6,15 @@ class Item < ApplicationRecord
   CAMPUS_MAP_IMAGE = "campus_map.svg"
 
   has_one_attached :photo
+  has_many :notifications, dependent: :delete_all
+  has_many :related_notifications, class_name: "Notification", foreign_key: :related_item_id, dependent: :delete_all
   has_many :conversations, dependent: :destroy
+
+  # この点数以上で似ていれば「候補になりそうな投稿が登録されました」と知らせる
+  MATCH_NOTIFY_PERCENT = 20
+
+  after_create_commit :notify_possible_matches
+  after_update_commit :notify_resolved, if: -> { saved_change_to_resolved?(from: false, to: true) }
 
   validates :kind, inclusion: { in: KINDS.keys }
   validates :title, presence: true, length: { maximum: 50 }
@@ -93,6 +101,27 @@ class Item < ApplicationRecord
   end
 
   private
+
+    # 新しい投稿が、反対側（探している ⇔ 拾った）の投稿の候補になりそうなら、その投稿者に知らせる
+    def notify_possible_matches
+      matches(limit: 50).each do |other|
+        next if other.match_percent(self) < MATCH_NOTIFY_PERCENT
+
+        Notification.create!(
+          item: other, related_item: self, audience: "owner", kind: "match",
+          message: lost? ? "「#{other.title}」を探している人の投稿「#{title}」が登録されました。持ち主かもしれません" :
+                           "「#{other.title}」の候補になりそうな拾い物「#{title}」が登録されました"
+        )
+      end
+    end
+
+    # 解決済みになったら、この投稿についてチャットした人に知らせる
+    def notify_resolved
+      text = lost? ? "「#{title}」は見つかり、解決済みになりました" : "「#{title}」の持ち主が見つかり、解決済みになりました"
+      conversations.find_each do |conversation|
+        Notification.create!(item: self, conversation: conversation, audience: "visitor", kind: "resolved", message: text)
+      end
+    end
 
     def map_pin_needs_both
       errors.add(:base, "地図のピンの位置が正しくありません。もう一度地図をタップしてください。") if map_x.present? ^ map_y.present?

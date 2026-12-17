@@ -24,7 +24,7 @@
 <p class="result-count"><%= @total %>件<% if @last_page > 1 %>（<%= @page %> / <%= @last_page %>ページ）<% end %></p>
 
 <% if @items.any? %>
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 align-items-start">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 card-grid">
     <% @items.each do |item| %>
       <div class="col"><%= render item %></div>
     <% end %>

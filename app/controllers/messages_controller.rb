@@ -8,7 +8,15 @@ class MessagesController < ApplicationController
     @message = @conversation.chat_messages.build(message_params.merge(sender: sender))
 
     if @message.save
-      redirect_to @conversation, notice: "メッセージを送信しました。"
+      respond_to do |format|
+        # 画面を開き直すと（特にスマホで）いちばん上に戻ってしまうので、送ったメッセージだけを書き足す。
+        # 同じメッセージはリアルタイム配信でも届くが、Turbo は同じ id の要素を重ねて足さない
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.append("chat_messages", partial: "conversations/chat_message",
+                                                                    locals: { message: @message })
+        end
+        format.html { redirect_to @conversation, notice: "メッセージを送信しました。" }
+      end
     else
       @item = @conversation.item
       @chat_messages = @conversation.chat_messages.reject(&:new_record?)

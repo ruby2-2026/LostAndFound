@@ -30,8 +30,10 @@ export default class extends Controller {
     this.element.requestSubmit()
   }
 
-  // 送信に失敗した（入力エラーなど）ときは、もう一度送れるように戻す
-  submitEnd() {
+  // 送れたら入力欄を空にする（画面は開き直さないので、スクロール位置とキーボードはそのまま）。
+  // 送信に失敗した（入力エラーなど）ときも、もう一度送れるように戻す
+  submitEnd(event) {
     this.submitting = false
+    if (event.detail.success) this.inputTarget.value = ""
   }
 }

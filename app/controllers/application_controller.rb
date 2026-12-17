@@ -62,6 +62,11 @@ class ApplicationController < ActionController::Base
       item.conversations.where(id: guest_conversation_ids).order(:id).last
     end
 
+    # このブラウザーあての通知（投稿した物について・始めた会話について）
+    def my_notifications
+      Notification.for_browser(owned_item_ids: owned_item_ids, conversation_ids: guest_conversation_ids)
+    end
+
     # 見られる会話。管理者は荒らしなどを確かめられるよう、すべての会話を見られる
     def accessible_conversations
       admin? ? Conversation.all : participant_conversations
