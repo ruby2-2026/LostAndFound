@@ -14,6 +14,12 @@ class ConversationsController < ApplicationController
       return
     end
 
+    # 同じブラウザーで前に始めた会話があれば、新しく作らずにそこへ戻る
+    if (conversation = my_conversation_for(@item))
+      redirect_to conversation
+      return
+    end
+
     if @item.resolved?
       redirect_to @item, alert: "解決済みの投稿には新しいチャットを開始できません。"
       return
@@ -33,7 +39,8 @@ class ConversationsController < ApplicationController
       return
     end
 
-    @conversation = @item.conversations.build
+    # 「連絡」を何度押しても会話が増えないよう、前に始めた会話があればそこに書き足す
+    @conversation = my_conversation_for(@item) || @item.conversations.build
     @message = @conversation.chat_messages.build(message_params.merge(sender: "visitor"))
 
     if @message.valid?
