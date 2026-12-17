@@ -32,18 +32,19 @@
         <%= link_to "編集", edit_item_path(@item), class: "btn btn-outline-primary" %>
         <%= button_to "削除", @item, method: :delete, class: "btn btn-outline-danger", form: { data: { turbo_confirm: "削除しますか？" } } %>
       </div>
-      <% if !poster_browser?(@item) && !@item.resolved? %>
-        <%= link_to "投稿者にチャットで連絡", new_item_conversation_path(@item), class: "btn btn-primary mt-2" %>
+      <% if poster_browser?(@item) %>
+        <% chat_count = @item.conversations.count %>
+        <% if chat_count.positive? %>
+          <%= link_to "この投稿へのチャット（#{chat_count}件）を見る", conversations_path, class: "btn btn-primary mt-2", id: "item-chats-link" %>
+        <% end %>
+      <% else %>
+        <div class="mt-2"><%= render "chat_link", item: @item %></div>
       <% end %>
     <% else %>
       <div id="item-actions">
         <p class="small text-muted">この投稿の編集・削除・解決は、投稿した人だけができます。</p>
       </div>
-      <% if @item.resolved? %>
-        <p class="text-muted">解決済みの投稿には新しいチャットを開始できません。</p>
-      <% else %>
-        <%= link_to "投稿者にチャットで連絡", new_item_conversation_path(@item), class: "btn btn-primary" %>
-      <% end %>
+      <%= render "chat_link", item: @item %>
     <% end %>
     </div>
   </div>

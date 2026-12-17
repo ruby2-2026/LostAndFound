@@ -1,6 +1,7 @@
-<article id="<%= dom_id message %>" class="bubble <%= message.sender == 'owner' ? 'bubble-owner align-self-end' : 'bubble-visitor align-self-start' %>" style="max-width: min(42rem, 90%);">
-  <div class="small <%= message.sender == 'owner' ? 'text-white-50' : 'text-muted' %>">
-    <%= message.sender == "owner" ? "投稿者" : "連絡した人" %>
+<%# 同じ部品をリアルタイム配信でも使うので、見ている人によって変わる部分（左右・「あなた」）は CSS で切り替える %>
+<article id="<%= dom_id message %>" class="bubble bubble-<%= message.sender %>" data-sender="<%= message.sender %>">
+  <div class="small bubble-meta">
+    <%= message.sender == "owner" ? "投稿者" : "連絡した人" %><span class="bubble-you">（あなた）</span>
     ・<%= l message.created_at, format: :short %>
   </div>
   <div class="mt-1"><%= simple_format(message.body, {}, wrapper_tag: "div") %></div>

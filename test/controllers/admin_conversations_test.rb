@@ -18,6 +18,7 @@ class AdminConversationsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "#chat_messages", text: /この傘でしょうか？/
     assert_select "#admin-read-only"
+    assert_select "#chat_messages[data-viewer=?]", "admin"
     assert_select "textarea[name='chat_message[body]']", count: 0
 
     assert_no_difference "ChatMessage.count" do
