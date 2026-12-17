@@ -1,0 +1,28 @@
+<% content_for :title, "通知 | 落とし物マッチング" %>
+<h1 class="h3 mb-3">通知</h1>
+<p class="text-muted">
+  チャットが届いたとき、投稿が解決済みになったとき、自分の投稿の候補になりそうな投稿が登録されたときに知らせます。
+  投稿したとき、またはチャットを始めたときと同じブラウザーで確認できます。
+</p>
+
+<div class="notify-permission mb-4" data-controller="notify-permission">
+  <button type="button" class="btn btn-outline-primary btn-sm" data-notify-permission-target="button" data-action="notify-permission#request" hidden>
+    このブラウザーの通知をオンにする
+  </button>
+  <span class="small text-muted" data-notify-permission-target="status"></span>
+</div>
+
+<% if @notifications.any? %>
+  <div class="list-group" id="notifications">
+    <% @notifications.each do |notification| %>
+      <%= link_to notification_target_path(notification), class: [ "list-group-item list-group-item-action", ("is-unread" if notification.unread?) ] do %>
+        <div class="d-flex justify-content-between gap-3">
+          <span><% if notification.unread? %><span class="unread-dot" aria-label="未読"></span><% end %><%= notification.message %></span>
+          <small class="text-muted text-nowrap"><%= l notification.created_at, format: :short %></small>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">通知はまだありません。</p>
+<% end %>

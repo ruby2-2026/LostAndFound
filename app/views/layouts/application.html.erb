@@ -22,6 +22,9 @@
         <div class="navbar-nav">
           <%= nav_link "一覧・検索", items_path, active: current_page?(root_path) || current_page?(items_path) %>
           <%= nav_link "チャット", conversations_path, active: %w[conversations messages].include?(controller_name) %>
+          <%= link_to notifications_path, id: "notifications-link",
+                      class: [ "nav-link", ("active" if controller_name == "notifications") ],
+                      data: { controller: "notifications", notifications_url_value: summary_notifications_path } do %>通知<span class="notify-badge" data-notifications-target="badge" hidden></span><% end %>
         </div>
         <div class="navbar-nav ms-auto">
           <% if admin? %>

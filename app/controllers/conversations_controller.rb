@@ -60,6 +60,8 @@ class ConversationsController < ApplicationController
     @chat_messages = @conversation.chat_messages
     @message = ChatMessage.new
     @participant = participant_conversations.exists?(id: @conversation.id)
+    # 会話を開いたら、この会話の「メッセージが届きました」は読んだことにする
+    my_notifications.where(conversation_id: @conversation.id, kind: "message").mark_read! if @participant
   end
 
   private

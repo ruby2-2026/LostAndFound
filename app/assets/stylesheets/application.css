@@ -242,7 +242,14 @@ main h1 { margin-bottom: 1rem; }
   position: relative;
   isolation: isolate;
   padding: 2.1rem 1.1rem 1rem;
+  /* 同じ行の札の高さをそろえ、届け出日はいちばん下に置く */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
+.tag-card .tag-date { margin-top: auto; padding-top: .6rem; }
+.card-grid > .col { display: flex; flex-direction: column; }
+.card-grid > .col > .tag-card { flex: 1 1 auto; }
 .tag-card::before {
   content: "";
   position: absolute;
@@ -271,6 +278,15 @@ main h1 { margin-bottom: 1rem; }
   object-fit: cover;
   margin-bottom: .8rem;
   border-radius: 2px;
+}
+.tag-photo-none {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 700;
+  border: 2px dashed rgba(0, 0, 0, .15);
+  background: rgba(255, 255, 255, .35);
 }
 .tag-title {
   font-size: 1.15rem;
@@ -380,3 +396,30 @@ main .h3 { font-weight: 900; }
 .bubble-you { display: none; }
 #chat_messages[data-viewer="owner"] .bubble-owner .bubble-you,
 #chat_messages[data-viewer="visitor"] .bubble-visitor .bubble-you { display: inline; }
+
+/* 通知 */
+.notify-badge {
+  display: inline-block;
+  min-width: 1.25rem;
+  margin-left: .3rem;
+  padding: 0 .35rem;
+  border-radius: 999px;
+  background: var(--stamp);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.notify-badge[hidden] { display: none; }
+.unread-dot {
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: var(--stamp);
+  vertical-align: middle;
+}
+#notifications .is-unread { font-weight: 700; }

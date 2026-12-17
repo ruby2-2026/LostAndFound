@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_060000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -78,8 +78,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_150000) do
     t.index ["resolved", "kind", "category"], name: "index_items_on_resolved_and_kind_and_category"
   end
 
+  create_table "notifications", force: :cascade do |t|
+    t.integer "item_id", null: false
+    t.integer "conversation_id"
+    t.integer "related_item_id"
+    t.string "audience", null: false
+    t.string "kind", null: false
+    t.string "message", null: false
+    t.datetime "read_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["audience", "conversation_id", "read_at"], name: "idx_on_audience_conversation_id_read_at_79b01e7de6"
+    t.index ["audience", "item_id", "read_at"], name: "index_notifications_on_audience_and_item_id_and_read_at"
+    t.index ["conversation_id"], name: "index_notifications_on_conversation_id"
+    t.index ["item_id"], name: "index_notifications_on_item_id"
+    t.index ["related_item_id"], name: "index_notifications_on_related_item_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "chat_messages", "conversations"
   add_foreign_key "conversations", "items"
+  add_foreign_key "notifications", "conversations"
+  add_foreign_key "notifications", "items"
+  add_foreign_key "notifications", "items", column: "related_item_id"
 end
