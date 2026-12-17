@@ -10,7 +10,7 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
-  helper_method :admin?, :owner?, :poster_browser?
+  helper_method :admin?, :owner?, :poster_browser?, :my_conversation_for
 
   private
 
@@ -46,7 +46,7 @@ class ApplicationController < ActionController::Base
 
     def remember_guest_conversation(conversation)
       cookies.permanent.signed[GUEST_CONVERSATIONS_COOKIE] = {
-        value: (guest_conversation_ids + [ conversation.id ]).last(GUEST_CONVERSATIONS_LIMIT),
+        value: (guest_conversation_ids + [ conversation.id ]).uniq.last(GUEST_CONVERSATIONS_LIMIT),
         httponly: true,
         same_site: :lax
       }
@@ -55,6 +55,11 @@ class ApplicationController < ActionController::Base
     # 会話に参加している（投稿した人・連絡した人）ブラウザーの会話
     def participant_conversations
       Conversation.where(item_id: owned_item_ids).or(Conversation.where(id: guest_conversation_ids))
+    end
+
+    # このブラウザーで、この投稿について前に始めた会話（なければ nil）
+    def my_conversation_for(item)
+      item.conversations.where(id: guest_conversation_ids).order(:id).last
     end
 
     # 見られる会話。管理者は荒らしなどを確かめられるよう、すべての会話を見られる
