@@ -366,3 +366,17 @@ main dt { font-weight: 700; color: var(--ink-soft); }
 .detail-tag .stamp { top: 2.6rem; right: 1.4rem; width: 5rem; height: 5rem; font-size: 1.25rem; }
 .detail-tag dl { margin: 1rem 0 1.25rem; }
 main .h3 { font-weight: 900; }
+/* チャット：名前と時刻の色 */
+.bubble-meta { color: var(--muted); }
+.bubble-owner .bubble-meta { color: rgba(255, 255, 255, .6); }
+
+/* 自分のメッセージを右、相手のメッセージを左に出す（管理者が見るときは投稿者を右） */
+#chat_messages .bubble { align-self: flex-start; }
+#chat_messages[data-viewer="owner"] .bubble-owner,
+#chat_messages[data-viewer="admin"] .bubble-owner,
+#chat_messages[data-viewer="visitor"] .bubble-visitor { align-self: flex-end; }
+
+/* 「（あなた）」は自分が送ったメッセージにだけ出す */
+.bubble-you { display: none; }
+#chat_messages[data-viewer="owner"] .bubble-owner .bubble-you,
+#chat_messages[data-viewer="visitor"] .bubble-visitor .bubble-you { display: inline; }
