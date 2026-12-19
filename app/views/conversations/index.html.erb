@@ -1,7 +1,7 @@
 <% content_for :title, "チャット一覧 | 落とし物マッチング" %>
 <h1 class="h3 mb-3">チャット一覧</h1>
-<% if admin? %>
-  <p class="text-muted" id="admin-all-conversations">管理者なので、すべての会話を表示しています。</p>
+<% if @all %>
+  <p class="text-muted" id="admin-all-conversations">管理者として、すべての会話を表示しています。<%= link_to "自分の会話だけにする", conversations_path %></p>
 <% else %>
   <p class="text-muted">投稿したとき、またはチャットを始めたときと同じブラウザーで会話を確認できます。</p>
 <% end %>

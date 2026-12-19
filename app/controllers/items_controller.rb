@@ -4,8 +4,23 @@ class ItemsController < ApplicationController
   before_action :require_owner, only: %i[ edit update destroy resolve ]
 
   PER_PAGE = 12
+  # 一覧の検索条件・並び順・ページ。ほかのページから戻っても同じ条件で見られるよう覚えておく
+  FILTER_KEYS = %w[ q kind category sort show_resolved page ].freeze
 
   def index
+    if params[:reset].present?
+      session.delete(:item_filters)
+      redirect_to items_path
+      return
+    end
+
+    # 「一覧に戻る」などから来たときは、前の条件の一覧を開く
+    if params[:back].present?
+      redirect_to items_path(session[:item_filters].presence || {})
+      return
+    end
+    session[:item_filters] = params.permit(*FILTER_KEYS).to_h.compact_blank
+
     items = Item.search(params)
     @total = items.count
     @last_page = [ (@total / PER_PAGE.to_f).ceil, 1 ].max
@@ -28,6 +43,8 @@ class ItemsController < ApplicationController
     @item = Item.new(item_params)
     if @item.save
       remember_owner(@item)
+      # 自分の別の投稿どうしが候補になっても、自分に「候補が登録されました」と知らせない
+      Notification.where(kind: "match", related_item: @item, item_id: owned_item_ids).delete_all
       redirect_to @item, notice: "登録しました。下の「マッチング候補」も確認してください。"
     else
       render :new, status: 422
@@ -36,7 +53,7 @@ class ItemsController < ApplicationController
 
   def update
     if @item.update(item_params)
-      redirect_to @item, notice: "更新しました。"
+      redirect_to(back_to_admin? ? admin_items_path : @item, notice: "更新しました。")
     else
       render :edit, status: 422
     end
@@ -44,17 +61,22 @@ class ItemsController < ApplicationController
 
   def destroy
     @item.destroy!
-    redirect_to items_path, notice: "削除しました。", status: :see_other
+    redirect_to (back_to_admin? ? admin_items_path : items_path), notice: "削除しました。", status: :see_other
   end
 
   def resolve
     @item.update!(resolved: true)
     # 管理者ページから押したときは、管理者ページに戻る
-    back_to = params[:from] == "admin" && admin? ? admin_items_path : @item
+    back_to = back_to_admin? ? admin_items_path : @item
     redirect_to back_to, notice: "「#{@item.title}」を解決済みにしました。"
   end
 
   private
+
+    # 管理者ページから操作したときは、終わったら管理者ページに戻る（ホームや詳細に飛ばさない）
+    def back_to_admin?
+      params[:from] == "admin" && admin?
+    end
 
     def set_item
       @item = Item.find(params.expect(:id))

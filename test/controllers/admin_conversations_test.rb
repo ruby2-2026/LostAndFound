@@ -9,7 +9,7 @@ class AdminConversationsTest < ActionDispatch::IntegrationTest
   test "admin can see every conversation but cannot send messages" do
     post admin_login_url, params: { password: "test-admin-pass" }
 
-    get conversations_url
+    get conversations_url(all: 1)
     assert_response :success
     assert_select "#admin-all-conversations"
     assert_select "a[href=?]", conversation_path(@conversation)
