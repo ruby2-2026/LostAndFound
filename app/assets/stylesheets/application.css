@@ -423,3 +423,7 @@ main .h3 { font-weight: 900; }
   vertical-align: middle;
 }
 #notifications .is-unread { font-weight: 700; }
+
+/* 自分の投稿の札には、その場で編集・削除できるボタンを出す（札全体のリンクより上に置く） */
+.tag-owner-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; }
+.tag-owner-actions .mine-label { font-size: .75rem; font-weight: 700; color: var(--pen); border: 1px solid var(--pen); border-radius: 999px; padding: .05rem .5rem; }
