@@ -1,13 +1,15 @@
 <% content_for :title, "一覧・検索 | 落とし物マッチング" %>
 <div class="page-head">
-  <h1 class="page-title">落とし物の一覧</h1>
+  <h1 class="page-title"><%= @mine ? "自分の投稿" : "落とし物の一覧" %></h1>
   <div class="d-flex flex-wrap gap-2">
+    <%= link_to (@mine ? "すべての投稿を見る" : "自分の投稿"), (@mine ? items_path : items_path(mine: 1)), class: "btn btn-outline-secondary", id: "mine-link" %>
     <%= link_to "「探しています」を登録", new_item_path(kind: "lost"), class: "btn btn-lost" %>
     <%= link_to "「拾いました」を登録", new_item_path(kind: "found"), class: "btn btn-found" %>
   </div>
 </div>
 
 <%= form_with url: items_path, method: :get, class: "row g-2 mb-4 filter-bar", data: { controller: "auto-submit" } do |f| %>
+  <%= hidden_field_tag :mine, 1 if @mine %>
   <div class="col-12 col-md-3"><%= f.search_field :q, value: params[:q], placeholder: "キーワード（品名・特徴・場所）", class: "form-control" %></div>
   <div class="col-6 col-md-2"><%= f.select :kind, Item::KINDS.invert, { include_blank: "区分：すべて", selected: params[:kind] }, class: "form-select", data: { action: "change->auto-submit#submit" } %></div>
   <div class="col-6 col-md-2"><%= f.select :category, Item::CATEGORIES, { include_blank: "種類：すべて", selected: params[:category] }, class: "form-select", data: { action: "change->auto-submit#submit" } %></div>
@@ -39,7 +41,7 @@
       <% (1..@last_page).each do |n| %>
         <li class="page-item <%= "active" if n == @page %>">
           <%= link_to n, items_path(q: params[:q].presence, kind: params[:kind].presence, category: params[:category].presence,
-                                    show_resolved: params[:show_resolved].presence, sort: params[:sort].presence, page: n),
+                                    show_resolved: params[:show_resolved].presence, sort: params[:sort].presence, mine: params[:mine].presence, page: n),
                       class: "page-link", "aria-current": (n == @page ? "page" : nil) %>
         </li>
       <% end %>

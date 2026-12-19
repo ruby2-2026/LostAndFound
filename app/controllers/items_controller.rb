@@ -5,7 +5,7 @@ class ItemsController < ApplicationController
 
   PER_PAGE = 12
   # 一覧の検索条件・並び順・ページ。ほかのページから戻っても同じ条件で見られるよう覚えておく
-  FILTER_KEYS = %w[ q kind category sort show_resolved page ].freeze
+  FILTER_KEYS = %w[ q kind category sort show_resolved page mine ].freeze
 
   def index
     if params[:reset].present?
@@ -21,7 +21,10 @@ class ItemsController < ApplicationController
     end
     session[:item_filters] = params.permit(*FILTER_KEYS).to_h.compact_blank
 
-    items = Item.search(params)
+    # 「自分の投稿」では、このブラウザーで登録した物だけを（解決済みも含めて）出す
+    @mine = params[:mine].present?
+    items = Item.search(@mine ? params.permit(*FILTER_KEYS).merge(show_resolved: "1") : params)
+    items = items.where(id: owned_item_ids) if @mine
     @total = items.count
     @last_page = [ (@total / PER_PAGE.to_f).ceil, 1 ].max
     @page = params[:page].to_i.clamp(1, @last_page)

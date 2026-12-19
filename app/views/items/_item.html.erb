@@ -12,6 +12,14 @@
   <% if item.storage_place.present? %>
     <p class="tag-line">保管場所：<%= item.storage_place %></p>
   <% end %>
+  <% if poster_browser?(item) %>
+    <div class="tag-owner-actions">
+      <span class="mine-label">自分の投稿</span>
+      <%= link_to "編集", edit_item_path(item), class: "btn btn-outline-primary btn-sm" %>
+      <%= button_to "削除", item, method: :delete, class: "btn btn-outline-danger btn-sm",
+                    form: { class: "d-inline", data: { turbo_confirm: "「#{item.title}」を削除しますか？" } } %>
+    </div>
+  <% end %>
   <p class="tag-date">届け出 <%= l item.created_at, format: :short %></p>
   <% if item.resolved? %><span class="stamp" aria-hidden="true">解決</span><% end %>
 </article>
