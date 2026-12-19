@@ -18,9 +18,9 @@
   <body>
     <nav class="navbar navbar-expand site-header">
       <div class="container">
-        <%= link_to root_path, class: "navbar-brand brand" do %><span class="brand-school">松江高専</span>落とし物マッチング<% end %>
+        <%= link_to items_path(back: 1), class: "navbar-brand brand" do %><span class="brand-school">松江高専</span>落とし物マッチング<% end %>
         <div class="navbar-nav">
-          <%= nav_link "一覧・検索", items_path, active: current_page?(root_path) || current_page?(items_path) %>
+          <%= nav_link "一覧・検索", items_path(back: 1), active: current_page?(root_path) || current_page?(items_path) %>
           <%= nav_link "チャット", conversations_path, active: %w[conversations messages].include?(controller_name) %>
           <%= link_to notifications_path, id: "notifications-link",
                       class: [ "nav-link", ("active" if controller_name == "notifications") ],

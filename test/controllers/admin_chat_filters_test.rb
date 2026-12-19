@@ -53,13 +53,16 @@ class AdminChatFiltersTest < ActionDispatch::IntegrationTest
     get items_url(sort: "oldest", kind: "lost")
     assert_response :success
     get item_url(@item)
-    get items_url
+    get items_url(back: 1)
     assert_redirected_to items_url(kind: "lost", sort: "oldest")
+    get item_url(@item)
+    assert_select "a[href=?]", items_path(back: 1)
+    # 何も付けずに開いたときは、ふつうの一覧
     get root_url
-    assert_redirected_to items_url(kind: "lost", sort: "oldest")
+    assert_response :success
     get items_url(reset: 1)
     assert_redirected_to items_url
-    follow_redirect!
-    assert_response :success
+    get items_url(back: 1)
+    assert_redirected_to items_url
   end
 end

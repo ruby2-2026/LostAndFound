@@ -52,4 +52,4 @@
 
 <%= render "matches", item: @item, matches: @matches %>
 
-<%= link_to "一覧に戻る", items_path, class: "btn btn-link mt-3" %>
+<%= link_to "一覧に戻る", items_path(back: 1), class: "btn btn-link mt-3" %>

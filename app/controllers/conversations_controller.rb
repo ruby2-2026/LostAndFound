@@ -66,7 +66,7 @@ class ConversationsController < ApplicationController
     my_notifications.where(conversation_id: @conversation.id, kind: "message").mark_read! if @participant
   end
 
-private
+  private
 
     # 自分の投稿には「探している人」としてチャットできない。管理者は見るだけ
     def cannot_start_chat_reason

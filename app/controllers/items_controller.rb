@@ -7,19 +7,19 @@ class ItemsController < ApplicationController
   # 一覧の検索条件・並び順・ページ。ほかのページから戻っても同じ条件で見られるよう覚えておく
   FILTER_KEYS = %w[ q kind category sort show_resolved page ].freeze
 
-def index
-  if params[:reset].present?
-    session.delete(:item_filters)
-    redirect_to items_path
-    return
-  end
+  def index
+    if params[:reset].present?
+      session.delete(:item_filters)
+      redirect_to items_path
+      return
+    end
 
-  filters = params.permit(*FILTER_KEYS).to_h.compact_blank
-  if filters.empty? && session[:item_filters].present?
-    redirect_to items_path(session[:item_filters])
-    return
-  end
-  session[:item_filters] = filters
+    # 「一覧に戻る」などから来たときは、前の条件の一覧を開く
+    if params[:back].present?
+      redirect_to items_path(session[:item_filters].presence || {})
+      return
+    end
+    session[:item_filters] = params.permit(*FILTER_KEYS).to_h.compact_blank
 
     items = Item.search(params)
     @total = items.count
