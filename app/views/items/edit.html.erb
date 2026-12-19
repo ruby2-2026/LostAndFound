@@ -1,4 +1,8 @@
 <% content_for :title, "編集 | 落とし物マッチング" %>
 <h1 class="h3 mb-3">投稿の編集</h1>
 <div class="card"><div class="card-body"><%= render "form", item: @item %></div></div>
-<%= link_to "詳細に戻る", @item, class: "btn btn-link mt-2" %>
+<% if params[:from] == "admin" %>
+  <%= link_to "管理者ページに戻る", admin_items_path, class: "btn btn-link mt-2" %>
+<% else %>
+  <%= link_to "詳細に戻る", @item, class: "btn btn-link mt-2" %>
+<% end %>

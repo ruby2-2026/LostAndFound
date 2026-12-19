@@ -60,5 +60,6 @@
     <%= form.file_field :photo, accept: "image/*", class: "form-control" %>
   </div>
   <p class="small text-muted">連絡先などの個人情報は書かないでください。拾った物は学生課などの窓口に届けてください。</p>
+  <%= hidden_field_tag :from, "admin" if params[:from] == "admin" %>
   <%= form.submit "登録する", class: "btn btn-primary" %>
 <% end %>

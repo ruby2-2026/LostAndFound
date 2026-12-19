@@ -38,7 +38,7 @@
           <%= link_to "この投稿へのチャット（#{chat_count}件）を見る", conversations_path, class: "btn btn-primary mt-2", id: "item-chats-link" %>
         <% end %>
       <% else %>
-        <div class="mt-2"><%= render "chat_link", item: @item %></div>
+        <p class="small text-muted mt-2" id="admin-no-chat">管理者としてログイン中は、チャットは「管理者ページ → すべてのチャットを見る」から見るだけです。</p>
       <% end %>
     <% else %>
       <div id="item-actions">

@@ -5,12 +5,14 @@ class ConversationsController < ApplicationController
              with: -> { redirect_to items_path, alert: "チャットを開始できる回数を超えました。しばらく待ってからやり直してください。" }
 
   def index
-    @conversations = accessible_conversations.includes(:item, :chat_messages).order(updated_at: :desc)
+    # ふだんは自分の会話だけ。管理者が管理者ページから開いたときだけ、すべての会話を出す
+    @all = admin? && params[:all].present?
+    @conversations = (@all ? Conversation.all : participant_conversations).includes(:item, :chat_messages).order(updated_at: :desc)
   end
 
   def new
-    if poster_browser?(@item)
-      redirect_to @item, alert: "自分の投稿にはチャットを開始できません。"
+    if (reason = cannot_start_chat_reason)
+      redirect_to @item, alert: reason
       return
     end
 
@@ -29,8 +31,8 @@ class ConversationsController < ApplicationController
   end
 
   def create
-    if poster_browser?(@item)
-      redirect_to @item, alert: "自分の投稿にはチャットを開始できません。"
+    if (reason = cannot_start_chat_reason)
+      redirect_to @item, alert: reason
       return
     end
 
@@ -64,7 +66,14 @@ class ConversationsController < ApplicationController
     my_notifications.where(conversation_id: @conversation.id, kind: "message").mark_read! if @participant
   end
 
-  private
+private
+
+    # 自分の投稿には「探している人」としてチャットできない。管理者は見るだけ
+    def cannot_start_chat_reason
+      return "自分の投稿にはチャットを開始できません。" if poster_browser?(@item)
+
+      "管理者としてログインしている間は、チャットを開始できません。" if admin?
+    end
 
     def set_item
       @item = Item.find(params.expect(:item_id))
